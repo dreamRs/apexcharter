@@ -73,7 +73,8 @@ apex <- function(data, mapping,
   }
   mapdata <- lapply(mapping, rlang::eval_tidy, data = data)
   type_no_compute <- c("candlestick", "boxplot", "violin", "timeline", "heatmap", "rangeArea", "rangeBar", "dumbbell", "slope")
-  if (is.null(mapdata$y) & !type %in% type_no_compute) {
+  has_range_y <- all(c("ymin", "ymax") %in% names(mapdata))
+  if (is.null(mapdata[["y"]]) && !has_range_y && !type %in% type_no_compute) {
     mapdata <- compute_count(mapdata)
   }
   if (type %in% c("pie", "donut", "radialBar", "polarArea")) {
@@ -219,7 +220,7 @@ is_sized <- function(x) {
 
 #' @importFrom rlang quo
 rename_aes_heatmap <- function(mapping) {
-  if (is.null(mapping["x"]))
+  if (is.null(mapping[["x"]]))
     stop("apex(..., type = 'heatmap') must have an 'x' aesthetic", call. = FALSE)
   mapping[["x"]] <- quo(as.character(!!mapping[["x"]]))
   n_mapping <- names(mapping)
@@ -302,21 +303,33 @@ range_num <- function(x) {
 
 #' @importFrom rlang %||%
 compute_count <- function(mapdata) {
+  x_orig <- mapdata[["x"]]
   if (!is_grouped(mapdata)) {
     x <- mapdata$x
-    weight <- mapdata$weight %||% rep(1, length(x))
+    weight <- mapdata[["weight"]] %||% rep(1, length(x))
     count <- tapply(weight, x, sum, na.rm = TRUE, simplify = FALSE)
-    mapdata$x <- names(count)
+    mapdata$x <- restore_x_class(names(count), x_orig)
     mapdata$y <- as.numeric(count)
   } else {
-    weight <- mapdata$weight %||% rep(1, length(mapdata$x))
+    weight <- mapdata[["weight"]] %||% rep(1, length(mapdata$x))
     count <- tapply(weight, mapdata[c("x", "group")], sum, na.rm = TRUE, simplify = FALSE)
-    mapdata$x <- rep(rownames(count), ncol(count))
+    mapdata$x <- restore_x_class(rep(rownames(count), ncol(count)), x_orig)
     mapdata$y <- unlist(count, use.names = FALSE)
     mapdata$group <- rep(colnames(count), each = nrow(count))
   }
   mapdata$y[is.na(mapdata$y)] <- 0
   return(mapdata)
+}
+
+# tapply() returns values as names (character):
+# get back original values for dates so that x-axis stays a datetime axis
+restore_x_class <- function(values, x) {
+  if (inherits(x, c("Date", "POSIXt"))) {
+    ux <- unique(x)
+    ux[match(values, as.character(ux))]
+  } else {
+    values
+  }
 }
 
 

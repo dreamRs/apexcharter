@@ -13,7 +13,8 @@ ax_nodata(
   fontSize = NULL,
   fontFamily = NULL,
   offsetX = NULL,
-  offsetY = NULL
+  offsetY = NULL,
+  ...
 )
 }
 \arguments{
@@ -32,6 +33,8 @@ ax_nodata(
 \item{fontFamily}{FontFamily of the text.}
 
 \item{offsetX, offsetY}{Text offset.}
+
+\item{...}{Additional arguments, see \url{https://apexcharts.com/docs/options/nodata/}.}
 }
 \value{
 An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.

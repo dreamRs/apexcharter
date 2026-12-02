@@ -111,6 +111,6 @@ sparkBoxOutput <- function(outputId, width = "100%", height = "160px") { # nocov
 #' @export
 renderSparkBox <- function(expr, env = parent.frame(), quoted = FALSE) { # nocov start
   if (!quoted) { expr <- substitute(expr) } # force quoted
-  htmlwidgets::shinyRenderWidget(expr, apexchartOutput, env, quoted = TRUE)
+  htmlwidgets::shinyRenderWidget(expr, sparkBoxOutput, env, quoted = TRUE)
 } # nocov end
 

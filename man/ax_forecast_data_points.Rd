@@ -25,7 +25,7 @@ The ending line/bar will result into a dashed border with a distinct look to dif
 
 \item{dashArray}{Creates dashes in borders of svg path. Higher number creates more space between dashes in the border.}
 
-\item{...}{Additional arguments (not used).}
+\item{...}{Additional arguments, see \url{https://apexcharts.com/docs/options/forecastdatapoints/}.}
 }
 \value{
 An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.

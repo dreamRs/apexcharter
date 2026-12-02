@@ -4,7 +4,7 @@
 \alias{boxplot_opts}
 \title{Boxplot options}
 \usage{
-boxplot_opts(color.upper, color.lower, ...)
+boxplot_opts(color.upper = NULL, color.lower = NULL, ...)
 }
 \arguments{
 \item{color.upper}{Color for the upper quartile (Q3 to median) of the box plot.}

@@ -376,7 +376,7 @@ pie_opts <- function(size = NULL,
 #'       maxBubbleRadius = 20
 #'     )
 #'   )
-bubble_opts <- function(minBubbleRadius, maxBubbleRadius, ...) {
+bubble_opts <- function(minBubbleRadius = NULL, maxBubbleRadius = NULL, ...) {
   dropNulls(
     list(
       minBubbleRadius = minBubbleRadius,
@@ -408,8 +408,8 @@ bubble_opts <- function(minBubbleRadius, maxBubbleRadius, ...) {
 #'   ax_plotOptions(
 #'     boxPlot = boxplot_opts(color.upper = "#848484", color.lower = "#848484" )
 #'   )
-boxplot_opts <- function(color.upper, color.lower, ...) {
-  dropNulls(
+boxplot_opts <- function(color.upper = NULL, color.lower = NULL, ...) {
+  dropNullsOrEmpty(
     list(
       colors = dropNulls(list(
         upper = color.upper,

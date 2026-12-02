@@ -4,7 +4,7 @@
 \alias{bubble_opts}
 \title{Bubble options}
 \usage{
-bubble_opts(minBubbleRadius, maxBubbleRadius, ...)
+bubble_opts(minBubbleRadius = NULL, maxBubbleRadius = NULL, ...)
 }
 \arguments{
 \item{minBubbleRadius}{Minimum radius size of a bubble.

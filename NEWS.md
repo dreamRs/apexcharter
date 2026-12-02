@@ -8,6 +8,12 @@ apexcharter 0.5.2
 * Dates in annotations (`add_event()`, `add_event_marker()`, `add_shade()`, `add_shade_weekend()`, `add_point()`), timelines and facets scales are now converted to timestamps in R instead of using `new Date()` in the browser: this fixes a shift by the browser time zone with `POSIXct` or datetime strings. Character strings are interpreted in UTC. `Date` and `POSIXct` objects can now also be used in `add_event()`/`add_shade()`.
 * `format_date()` now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.
 * `format_num()`: `prefix`, `suffix`, `format` and `na_label` are now escaped, so they can contain quotes (e.g. `suffix = " d'habitants"`). Fixed `locale = "de-CH"` (thousands separator is an apostrophe), and `na_label` is now also used for `undefined` values.
+* `apex(type = "heatmap")`: missing `x` aesthetic is now correctly detected.
+* `apex()`: when counting observations (no `y` aesthetic), `x` keeps its `Date`/`POSIXct` class, so the x-axis stays a datetime axis. Counts are no longer computed when `ymin`/`ymax` aesthetics are used.
+* `renderSparkBox()` now uses `sparkBoxOutput()` (default height of 160px when rendered dynamically).
+* `ax_forecast_data_points()` and `ax_nodata()`: additional arguments in `...` are now passed to ApexCharts.
+* `bubble_opts()` and `boxplot_opts()`: all arguments are now optional.
+* Annotations markers: fixed `offsetX`/`offsetY` options names.
 
 
 

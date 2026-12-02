@@ -1231,6 +1231,7 @@ ax_theme <- function(ax,
 #' @param fontSize FontSize of the text.
 #' @param fontFamily FontFamily of the text.
 #' @param offsetX,offsetY Text offset.
+#' @param ... Additional arguments, see \url{https://apexcharts.com/docs/options/nodata/}.
 #'
 #' @export
 #'
@@ -1252,8 +1253,9 @@ ax_nodata <- function(ax,
                       fontSize = NULL,
                       fontFamily = NULL,
                       offsetX = NULL,
-                      offsetY = NULL) {
-  params <- list(
+                      offsetY = NULL,
+                      ...) {
+  params <- c(list(
     text = text,
     align = align,
     verticalAlign = verticalAlign,
@@ -1264,8 +1266,8 @@ ax_nodata <- function(ax,
       fontSize = fontSize,
       fontFamily = fontFamily
     ))
-  )
-  .ax_opt2(ax, "noData", l = dropNulls(params))
+  ), list(...))
+  .ax_opt2(ax, "noData", l = dropNullsOrEmpty(params))
 }
 
 
@@ -1279,7 +1281,7 @@ ax_nodata <- function(ax,
 #' @param fillOpacity Opacity of the fill attribute.
 #' @param strokeWidth Sets the width of the points.
 #' @param dashArray Creates dashes in borders of svg path. Higher number creates more space between dashes in the border.
-#' @param ... Additional arguments (not used).
+#' @param ... Additional arguments, see \url{https://apexcharts.com/docs/options/forecastdatapoints/}.
 #'
 #' @export
 #'
@@ -1301,12 +1303,12 @@ ax_forecast_data_points <- function(ax,
                                     strokeWidth = NULL,
                                     dashArray = NULL,
                                     ...) {
-  params <- list(
+  params <- c(list(
     count = count,
     fillOpacity = fillOpacity,
     strokeWidth = strokeWidth,
     dashArray = dashArray
-  )
+  ), list(...))
   .ax_opt2(ax, "forecastDataPoints", l = dropNulls(params))
 }
 

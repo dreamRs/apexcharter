@@ -148,8 +148,8 @@ label <- function(text = NULL,
 #' @param strokeWidth Stroke Size of the marker point.
 #' @param shape Shape of the marker: \code{"circle"} or \code{"square"}.
 #' @param radius Radius of the marker (applies to square shape).
-#' @param OffsetX Sets the left offset of the marker.
-#' @param OffsetY Sets the top offset of the marker.
+#' @param offsetX Sets the left offset of the marker.
+#' @param offsetY Sets the top offset of the marker.
 #' @param cssClass Additional CSS classes to append to the marker.
 #'
 #' @return A \code{list} that can be used in \code{\link{add_point}}.
@@ -161,8 +161,8 @@ marker <- function(size = NULL,
                    strokeWidth = NULL,
                    shape = NULL,
                    radius = NULL,
-                   OffsetX = NULL,
-                   OffsetY = NULL,
+                   offsetX = NULL,
+                   offsetY = NULL,
                    cssClass = NULL) {
   dropNulls(list(
     size = size,
@@ -171,8 +171,8 @@ marker <- function(size = NULL,
     strokeWidth = strokeWidth,
     shape = shape,
     radius = radius,
-    OffsetX = OffsetX,
-    OffsetY = OffsetY,
+    offsetX = offsetX,
+    offsetY = offsetY,
     cssClass = cssClass
   ))
 }
