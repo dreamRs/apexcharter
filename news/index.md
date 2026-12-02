@@ -4,6 +4,13 @@
 
 - Updated ApexCharts.js to 8.5.0 (see
   <https://github.com/apexcharts/apexcharts.js/releases>).
+- [`ax_yaxis()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis.md)/[`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md):
+  fixed options being ignored once a secondary y-axis was defined
+  (e.g. [`ax_yaxis()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis.md)
+  or `ax_labs(y = )` after
+  [`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md)).
+  [`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md)
+  now also works when no primary y-axis is defined.
 
 ## apexcharter 0.5.1
 
