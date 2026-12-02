@@ -173,7 +173,7 @@ parse_boxplot_data <- function(.list, serie_name = NULL) {
   }
   boxed <- boxplot(y ~ x, data = .list, plot = FALSE)
   list(dropNulls(list(
-    serie_name = serie_name,
+    name = serie_name,
     type = "boxPlot",
     data = lapply(
       X = seq_along(boxed$names),
@@ -200,7 +200,7 @@ parse_violin_data <- function(.list, serie_name = NULL) {
   }
   .list_split <- split(.list$y, f = .list$x)
   list(dropNulls(list(
-    serie_name = serie_name,
+    name = serie_name,
     type = "violin",
     data = lapply(
       X = names(.list_split),
