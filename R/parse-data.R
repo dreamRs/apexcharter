@@ -149,6 +149,7 @@ parse_dumbbell_data <- function(.list) {
 
 
 parse_candlestick_data <- function(.list) {
+  .list$x <- candlestick_x(.list$x)
   list(list(
     type = "candlestick",
     data = lapply(
@@ -156,13 +157,22 @@ parse_candlestick_data <- function(.list) {
       FUN = function(i) {
         val <- lapply(.list, `[[`, i)
         list(
-          # x = js_date(val$x)[[1]],
-          x = as.numeric(val$x) * 1000,
+          x = val$x,
           y = c(val$open, val$high, val$low, val$close)
         )
       }
     )
   ))
+}
+
+# Convert candlestick x values to JavaScript timestamps (milliseconds)
+candlestick_x <- function(x) {
+  if (inherits(x, "Date")) {
+    as.numeric(x) * 1000 * 60 * 60 * 24
+  } else {
+    # POSIXt (seconds), or numeric considered as seconds since epoch
+    as.numeric(x) * 1000
+  }
 }
 
 
