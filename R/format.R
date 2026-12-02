@@ -22,18 +22,28 @@ format_num <- function(format,
                        na_label = "-") {
   check_locale_d3(locale)
   path <- system.file(file.path("d3-format-locale", paste0(locale, ".json")), package = "apexcharter")
-  if (!identical(path, "")) {
-    locale <- paste(readLines(con = path, encoding = "UTF-8"), collapse = "")
-  }
+  # JSON is valid JavaScript: locale definition is used as an object literal
+  locale <- paste(readLines(con = path, encoding = "UTF-8", warn = FALSE), collapse = "")
   if (is.character(na_label) && length(na_label) == 1) {
-    na_label <- sprintf("if (value === null) return '%s';", na_label)
+    na_label <- sprintf(
+      "if (value === null || typeof value === 'undefined') return %s;",
+      js_string(na_label)
+    )
   } else {
     na_label <- ""
   }
   JS(sprintf(
-    "function(value) {%s var locale = formatLocale(JSON.parse('%s')); return '%s' + locale.format('%s')(value) + '%s';}",
-    na_label, locale, prefix, format, suffix
+    "function(value) {%s var locale = formatLocale(%s); return %s + locale.format(%s)(value) + %s;}",
+    na_label, locale, js_string(prefix), js_string(format), js_string(suffix)
   ))
+}
+
+# Make a valid (escaped & quoted) JavaScript string literal
+js_string <- function(x) {
+  x <- as.character(x)
+  if (length(x) != 1 || is.na(x))
+    stop("Expected a single non-missing character string.", call. = FALSE)
+  as.character(jsonlite::toJSON(x, auto_unbox = TRUE))
 }
 
 
