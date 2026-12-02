@@ -16,3 +16,5 @@
   sparklines](https://dreamrs.github.io/apexcharter/articles/extra/spark-box.md):
 - [Synchronize charts with each
   other](https://dreamrs.github.io/apexcharter/articles/extra/sync-charts.md):
+- [Line, area & time series
+  charts](https://dreamrs.github.io/apexcharter/articles/extra/timeseries.md):
