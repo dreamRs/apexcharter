@@ -2,7 +2,7 @@
 
 ## apexcharter 0.5.2
 
-- Updated ApexCharts.js to 8.5.0 (see
+- Updated ApexCharts.js to 8.10.0 (see
   <https://github.com/apexcharts/apexcharts.js/releases>).
 - [`ax_yaxis()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis.md)/[`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md):
   fixed options being ignored once a secondary y-axis was defined
