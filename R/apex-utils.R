@@ -1107,14 +1107,15 @@ ax_yaxis <- function(ax,
                      crosshairs = NULL,
                      ...) {
   params <- c(as.list(environment()), list(...))[-1]
+  params <- dropNulls(params)
   yaxis <- .get_ax_opt(ax, "yaxis")
   if (inherits(yaxis, "yaxis2")) {
-    yaxis[[1]] <- dropNulls(params)
-  } else {
-    yaxis <- dropNulls(params)
-    class(yaxis) <- c(class(yaxis), "yaxis1")
+    yaxis[[1]] <- merge_axis(yaxis[[1]], params)
+    ax$x$ax_opts$yaxis <- yaxis
+    return(ax)
   }
-  .ax_opt2(ax, "yaxis", l = yaxis)
+  class(params) <- c(class(params), "yaxis1")
+  .ax_opt2(ax, "yaxis", l = params)
 }
 
 
@@ -1131,13 +1132,35 @@ ax_yaxis2 <- function(ax, ...) {
   params <- dropNulls(list(...))
   yaxis <- .get_ax_opt(ax, "yaxis")
   if (inherits(yaxis, "yaxis2")) {
-    yaxis[[2]] <- params
+    yaxis[[2]] <- merge_axis(yaxis[[2]], params)
   } else {
-    yaxis <- list(yaxis, params)
-    class(yaxis) <- c(setdiff(class(yaxis), "yaxis1"), "yaxis2")
-    ax$x$ax_opts$yaxis <- NULL
+    yaxis <- structure(
+      list(as_axis(yaxis), as_axis(params)),
+      class = c("list", "yaxis2")
+    )
   }
-  .ax_opt2(ax, "yaxis", l = yaxis)
+  ax$x$ax_opts$yaxis <- yaxis
+  ax
+}
+
+
+# Y-axis helpers ----
+
+# An empty *named* list is serialized as {} (and not []) by jsonlite
+empty_axis <- function() {
+  stats::setNames(list(), character(0))
+}
+
+as_axis <- function(x) {
+  x <- unclass(x)
+  if (length(x) < 1) empty_axis() else x
+}
+
+merge_axis <- function(old, new) {
+  old <- as_axis(old)
+  if (length(new) < 1)
+    return(old)
+  modifyList(old, new)
 }
 
 

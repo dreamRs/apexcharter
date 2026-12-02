@@ -22,3 +22,4 @@
 ^webpack\.prod\.js$
 ^webpack\.common\.js$
 ^CRAN-SUBMISSION$
+^patches$
