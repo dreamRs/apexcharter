@@ -6,7 +6,7 @@ Use these options in
 ## Usage
 
 ``` r
-bubble_opts(minBubbleRadius, maxBubbleRadius, ...)
+bubble_opts(minBubbleRadius = NULL, maxBubbleRadius = NULL, ...)
 ```
 
 ## Arguments

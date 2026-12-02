@@ -45,7 +45,8 @@ ax_forecast_data_points(
 
 - ...:
 
-  Additional arguments (not used).
+  Additional arguments, see
+  <https://apexcharts.com/docs/options/forecastdatapoints/>.
 
 ## Value
 

@@ -6,7 +6,7 @@ Use these options in
 ## Usage
 
 ``` r
-boxplot_opts(color.upper, color.lower, ...)
+boxplot_opts(color.upper = NULL, color.lower = NULL, ...)
 ```
 
 ## Arguments

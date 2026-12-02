@@ -36,6 +36,25 @@
   can contain quotes (e.g. `suffix = " d'habitants"`). Fixed
   `locale = "de-CH"` (thousands separator is an apostrophe), and
   `na_label` is now also used for `undefined` values.
+- `apex(type = "heatmap")`: missing `x` aesthetic is now correctly
+  detected.
+- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  when counting observations (no `y` aesthetic), `x` keeps its
+  `Date`/`POSIXct` class, so the x-axis stays a datetime axis. Counts
+  are no longer computed when `ymin`/`ymax` aesthetics are used.
+- [`renderSparkBox()`](https://dreamrs.github.io/apexcharter/reference/apexcharter-shiny.md)
+  now uses
+  [`sparkBoxOutput()`](https://dreamrs.github.io/apexcharter/reference/apexcharter-shiny.md)
+  (default height of 160px when rendered dynamically).
+- [`ax_forecast_data_points()`](https://dreamrs.github.io/apexcharter/reference/ax_forecast_data_points.md)
+  and
+  [`ax_nodata()`](https://dreamrs.github.io/apexcharter/reference/ax_nodata.md):
+  additional arguments in `...` are now passed to ApexCharts.
+- [`bubble_opts()`](https://dreamrs.github.io/apexcharter/reference/bubble_opts.md)
+  and
+  [`boxplot_opts()`](https://dreamrs.github.io/apexcharter/reference/boxplot_opts.md):
+  all arguments are now optional.
+- Annotations markers: fixed `offsetX`/`offsetY` options names.
 
 ## apexcharter 0.5.1
 

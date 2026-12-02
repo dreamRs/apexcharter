@@ -14,7 +14,8 @@ ax_nodata(
   fontSize = NULL,
   fontFamily = NULL,
   offsetX = NULL,
-  offsetY = NULL
+  offsetY = NULL,
+  ...
 )
 ```
 
@@ -53,6 +54,11 @@ ax_nodata(
 - offsetX, offsetY:
 
   Text offset.
+
+- ...:
+
+  Additional arguments, see
+  <https://apexcharts.com/docs/options/nodata/>.
 
 ## Value
 
