@@ -61,7 +61,12 @@
 
 
 <dt id="arg-newseries">newSeries<a class="anchor" aria-label="anchor" href="#arg-newseries"></a></dt>
-<dd><p>The series array to override the existing one.</p></dd>
+<dd><p>New series to use, can be:</p><ul><li><p>a list of series, each one being a list with at least a <code>data</code> element
+(and optionally <code>name</code>, <code>type</code>, ...): all series are replaced;</p></li>
+<li><p>a single serie: a named list with a <code>data</code> element;</p></li>
+<li><p>data for a single serie (e.g. the result of <code><a href="parse_df.html">parse_df()</a></code> or a numeric vector):
+all series are replaced by one serie (without name).</p></li>
+</ul></dd>
 
 
 <dt id="arg-animate">animate<a class="anchor" aria-label="anchor" href="#arg-animate"></a></dt>
@@ -124,6 +129,12 @@
 <span class="r-in"><span>          <span class="cn">T</span></span></span>
 <span class="r-in"><span>        <span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">}</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span>    <span class="co"># To update several series, use a list of series, e.g.:</span></span></span>
+<span class="r-in"><span>    <span class="co"># ax_proxy_series(proxy, list(</span></span></span>
+<span class="r-in"><span>    <span class="co">#   list(name = "serie 1", data = parse_df(df1)),</span></span></span>
+<span class="r-in"><span>    <span class="co">#   list(name = "serie 2", data = parse_df(df2))</span></span></span>
+<span class="r-in"><span>    <span class="co"># ))</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>

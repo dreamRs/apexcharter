@@ -16,7 +16,18 @@ ax_proxy_series(proxy, newSeries, animate = TRUE)
 
 - newSeries:
 
-  The series array to override the existing one.
+  New series to use, can be:
+
+  - a list of series, each one being a list with at least a `data`
+    element (and optionally `name`, `type`, ...): all series are
+    replaced;
+
+  - a single serie: a named list with a `data` element;
+
+  - data for a single serie (e.g. the result of
+    [`parse_df()`](https://dreamrs.github.io/apexcharter/reference/parse_df.md)
+    or a numeric vector): all series are replaced by one serie (without
+    name).
 
 - animate:
 
@@ -78,6 +89,12 @@ if (interactive()) {
           T
         )
     })
+
+    # To update several series, use a list of series, e.g.:
+    # ax_proxy_series(proxy, list(
+    #   list(name = "serie 1", data = parse_df(df1)),
+    #   list(name = "serie 2", data = parse_df(df2))
+    # ))
 
   }
 

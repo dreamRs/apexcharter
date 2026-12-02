@@ -55,6 +55,10 @@
   [`boxplot_opts()`](https://dreamrs.github.io/apexcharter/reference/boxplot_opts.md):
   all arguments are now optional.
 - Annotations markers: fixed `offsetX`/`offsetY` options names.
+- [`ax_proxy_series()`](https://dreamrs.github.io/apexcharter/reference/ax_proxy_series.md)
+  can now update several series at once: use a list of series (each one
+  being a list with a `data` element, and optionally `name`, `type`, …).
+  Passing data for a single serie still works as before.
 
 ## apexcharter 0.5.1
 
