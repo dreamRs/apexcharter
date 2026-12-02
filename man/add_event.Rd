@@ -9,7 +9,8 @@ add_event(ax, when, color = "#E41A1C", dash = 4, label = NULL, ...)
 \arguments{
 \item{ax}{An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.}
 
-\item{when}{Vector of position to place the event.}
+\item{when}{Vector of position to place the event.
+Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).}
 
 \item{color}{Color of the line.}
 

@@ -9,6 +9,13 @@ add_annotation <- function(ax, type_annotation = c("xaxis", "yaxis", "points"),
   if (!is.null(config$marker) && is.numeric(config$marker)) {
     config$marker <- list(size = config$marker)
   }
+  # Convert dates before recycling: rep_len() drops classes
+  if (isTRUE(as_date)) {
+    if (!is.null(config$x))
+      config$x <- to_js_time(config$x)
+    if (!is.null(config$x2))
+      config$x2 <- to_js_time(config$x2)
+  }
   if (identical(type_annotation, "yaxis")) {
     len <- length(config$y)
   } else {
@@ -32,12 +39,6 @@ add_annotation <- function(ax, type_annotation = c("xaxis", "yaxis", "points"),
         index = i, 
         how = "list"
       )
-      if (isTRUE(as_date)) {
-        if (!is.null(this$x))
-          this$x <- format_date(this$x)
-        if (!is.null(this$x2))
-          this$x2 <- format_date(this$x2)
-      }
       this
     }
   )
@@ -184,6 +185,7 @@ marker <- function(size = NULL,
 #'
 #' @template ax-default 
 #' @param from Vector of position to start shadow.
+#'  Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).
 #' @param to Vector of position to end shadow.
 #' @param color Color of the shadow.
 #' @param opacity Opacity of the shadow.
@@ -233,15 +235,20 @@ add_shade_weekend <- function(ax, color = "#848484", opacity = 0.2, label = NULL
     if (inherits(ax$x$xaxis$min, "Date")) {
       sat <- dates[format(dates, format = "%u") == 5]
       time <- "12:00:00"
+      tz <- "UTC"
     } else {
       sat <- dates[format(dates, format = "%u") == 6]
       time <- "00:00:00"
+      # use time zone of data so that week-end starts at midnight local time
+      tz <- attr(ax$x$xaxis$min, "tzone")[1] %||% ""
+      if (is.na(tz))
+        tz <- ""
     }
     sun <- sat + 2
     ax <- add_shade(
       ax = ax, 
-      from = paste(format(sat, format = "%Y-%m-%d"), time),
-      to = paste(format(sun, format = "%Y-%m-%d"), time),
+      from = as.POSIXct(paste(format(sat, format = "%Y-%m-%d"), time), tz = tz),
+      to = as.POSIXct(paste(format(sun, format = "%Y-%m-%d"), time), tz = tz),
       color = color,
       opacity = opacity,
       label = label,
@@ -261,6 +268,7 @@ add_shade_weekend <- function(ax, color = "#848484", opacity = 0.2, label = NULL
 #'
 #' @template ax-default 
 #' @param when Vector of position to place the event.
+#'  Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).
 #' @param color Color of the line.
 #' @param dash Creates dashes in borders of SVG path.
 #'  A higher number creates more space between dashes in the border. 
@@ -295,6 +303,7 @@ add_event <- function(ax, when, color = "#E41A1C", dash = 4, label = NULL, ...) 
 #' @description Add a point with a label based on a datetime.
 #'
 #' @param when Vector of position to place the event.
+#'  Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).
 #' @inheritParams add_point
 #'
 #' @return An [apexchart()] `htmlwidget` object.
@@ -420,7 +429,7 @@ add_point <- function(ax, x, y,
     ax = ax, 
     type_annotation = "points", 
     position = "front",
-    as_date = inherits(x, c("Date", "POSIXct")), 
+    as_date = inherits(x, c("Date", "POSIXt")), 
     x = x, y = y,
     marker = marker(
       size = size, 

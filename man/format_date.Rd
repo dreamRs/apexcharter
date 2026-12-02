@@ -2,16 +2,24 @@
 % Please edit documentation in R/format.R
 \name{format_date}
 \alias{format_date}
-\title{Format date in JS}
+\title{Convert dates to JavaScript timestamps}
 \usage{
 format_date(x)
 }
 \arguments{
-\item{x}{Date to use in JavaScript}
+\item{x}{Date(s) to use in JavaScript: a \code{Date}, a \code{POSIXct}
+or a \code{character} (e.g. \code{"2020-01-06"} or \code{"2020-01-06 12:00:00"}).
+Character strings are interpreted in UTC, which is the time zone used
+by default by ApexCharts to display datetime axes.}
 }
 \value{
-a JavaScript string
+A \code{numeric} vector: number of milliseconds since epoch (UTC).
 }
 \description{
-Format date in JS
+Convert dates to JavaScript timestamps
+}
+\examples{
+format_date("2020-01-06")
+format_date(as.Date("2020-01-06"))
+format_date(as.POSIXct("2020-01-06 12:00:00", tz = "Europe/Paris"))
 }

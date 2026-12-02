@@ -5,6 +5,8 @@ apexcharter 0.5.2
 * `ax_yaxis()`/`ax_yaxis2()`: fixed options being ignored once a secondary y-axis was defined (e.g. `ax_yaxis()` or `ax_labs(y = )` after `ax_yaxis2()`). `ax_yaxis2()` now also works when no primary y-axis is defined.
 * `apex()`: argument `serie_name` was ignored for `type = "boxplot"` and `type = "violin"`.
 * `apex(type = "candlestick")`: fixed wrong dates (January 1970) when `x` is a `Date`.
+* Dates in annotations (`add_event()`, `add_event_marker()`, `add_shade()`, `add_shade_weekend()`, `add_point()`), timelines and facets scales are now converted to timestamps in R instead of using `new Date()` in the browser: this fixes a shift by the browser time zone with `POSIXct` or datetime strings. Character strings are interpreted in UTC. `Date` and `POSIXct` objects can now also be used in `add_event()`/`add_shade()`.
+* `format_date()` now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.
 
 
 

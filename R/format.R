@@ -52,16 +52,84 @@ check_locale_d3 <- function(x) {
 
 
 
-#' Format date in JS
+#' Convert dates to JavaScript timestamps
 #'
-#' @param x Date to use in JavaScript
+#' @param x Date(s) to use in JavaScript: a \code{Date}, a \code{POSIXct}
+#'  or a \code{character} (e.g. \code{"2020-01-06"} or \code{"2020-01-06 12:00:00"}).
+#'  Character strings are interpreted in UTC, which is the time zone used
+#'  by default by ApexCharts to display datetime axes.
 #'
-#' @return a JavaScript string
+#' @return A \code{numeric} vector: number of milliseconds since epoch (UTC).
 #' @export
 #'
+#' @examples
+#' format_date("2020-01-06")
+#' format_date(as.Date("2020-01-06"))
+#' format_date(as.POSIXct("2020-01-06 12:00:00", tz = "Europe/Paris"))
 format_date <- function(x) {
-  stopifnot(length(x) == 1)
-  JS(sprintf("new Date('%s').getTime()", x))
+  to_js_time(x)
+}
+
+
+# Convert dates to milliseconds since epoch (UTC), as expected by ApexCharts.
+# Numeric values are considered already converted and returned as is.
+to_js_time <- function(x) {
+  if (is.null(x))
+    return(NULL)
+  if (inherits(x, "Date")) {
+    return(as.numeric(x) * 1000 * 60 * 60 * 24)
+  }
+  if (inherits(x, "POSIXt")) {
+    return(as.numeric(as.POSIXct(x)) * 1000)
+  }
+  if (is.numeric(x)) {
+    return(as.numeric(x))
+  }
+  if (is.factor(x))
+    x <- as.character(x)
+  if (is.character(x)) {
+    return(parse_js_time(x))
+  }
+  stop(
+    "Dates must be Date, POSIXct, character or numeric, not ",
+    class(x)[1], ".",
+    call. = FALSE
+  )
+}
+
+# Parse character dates in UTC, element-wise so that
+# a vector can mix dates and datetimes
+parse_js_time <- function(x) {
+  formats <- c(
+    "%Y-%m-%d %H:%M:%OS", "%Y-%m-%dT%H:%M:%OS",
+    "%Y/%m/%d %H:%M:%OS", "%Y-%m-%d %H:%M",
+    "%Y-%m-%dT%H:%M", "%Y/%m/%d %H:%M",
+    "%Y-%m-%d", "%Y/%m/%d"
+  )
+  res <- vapply(
+    X = x,
+    FUN = function(value) {
+      if (is.na(value))
+        return(NA_real_)
+      parsed <- tryCatch(
+        as.POSIXct(value, tz = "UTC", tryFormats = formats),
+        error = function(e) NA
+      )
+      as.numeric(parsed) * 1000
+    },
+    FUN.VALUE = numeric(1),
+    USE.NAMES = FALSE
+  )
+  invalid <- is.na(res) & !is.na(x)
+  if (any(invalid)) {
+    stop(
+      "Failed to parse date(s): ",
+      paste(x[invalid][seq_len(min(5L, sum(invalid)))], collapse = ", "),
+      ". Use format 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM:SS'.",
+      call. = FALSE
+    )
+  }
+  res
 }
 
 

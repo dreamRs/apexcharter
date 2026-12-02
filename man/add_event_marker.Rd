@@ -21,7 +21,8 @@ add_event_marker(
 \arguments{
 \item{ax}{An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.}
 
-\item{when}{Vector of position to place the event.}
+\item{when}{Vector of position to place the event.
+Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).}
 
 \item{y}{Coordinate(s) on the y-axis.}
 

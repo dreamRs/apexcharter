@@ -96,7 +96,7 @@ scale_fmt <- function(x, time = inherits(x, c("Date", "POSIXt"))) {
   if (is.null(x))
     return(NULL)
   if (time)
-    x <- format_date(x)
+    x <- to_js_time(x)
   x
 }
 

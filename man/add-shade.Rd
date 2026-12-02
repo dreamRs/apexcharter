@@ -13,7 +13,8 @@ add_shade_weekend(ax, color = "#848484", opacity = 0.2, label = NULL, ...)
 \arguments{
 \item{ax}{An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.}
 
-\item{from}{Vector of position to start shadow.}
+\item{from}{Vector of position to start shadow.
+Can be \code{Date}, \code{POSIXct} or \code{character} (interpreted in UTC, e.g. \code{"2020-01-06"}).}
 
 \item{to}{Vector of position to end shadow.}
 

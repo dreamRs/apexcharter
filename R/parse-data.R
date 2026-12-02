@@ -31,10 +31,8 @@ parse_df <- function(data, add_names = FALSE) {
     X = data[],
     FUN = function(x) {
       if (inherits(x, "Date")) {
-        # js_date(x)
         as.numeric(x) * 1000 * 60*60*24
       } else if (inherits(x, "POSIXt")) {
-        # js_date(x)
         as.numeric(x) * 1000
       } else if (inherits(x, "factor")) {
         as.character(x)
@@ -66,13 +64,6 @@ parse_df <- function(data, add_names = FALSE) {
 
 
 
-#' @importFrom htmlwidgets JS
-js_date <- function(x) {
-  if (inherits(x, "POSIXt"))
-    x <- format(x, format = "%Y-%m-%d %H:%M:%S")
-  lapply(sprintf("new Date('%s').getTime()", x), JS)
-}
-
 parse_timeline_data <- function(.list) {
   if (is.null(.list$group)) {
     lapply(
@@ -81,7 +72,7 @@ parse_timeline_data <- function(.list) {
         val <- lapply(.list, `[[`, i)
         l <- list(
           x = as.character(val$x),
-          y = js_date(c(val$start, val$end))
+          y = to_js_time(c(val$start, val$end))
         )
         if (!is.null(val$fill)) {
           l$fillColor <- val$fill
