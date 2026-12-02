@@ -59,6 +59,15 @@
   can now update several series at once: use a list of series (each one
   being a list with a `data` element, and optionally `name`, `type`, …).
   Passing data for a single serie still works as before.
+- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  new `type = "waterfall"`, with optional logical aesthetics `subtotal`
+  and `total` to add running total bars. New function
+  [`waterfall_opts()`](https://dreamrs.github.io/apexcharter/reference/waterfall_opts.md)
+  to use in
+  [`ax_plotOptions()`](https://dreamrs.github.io/apexcharter/reference/ax_plotOptions.md).
+- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  documentation of argument `type` now lists all available types and the
+  aesthetics they use.
 
 ## apexcharter 0.5.1
 

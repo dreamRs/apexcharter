@@ -80,15 +80,26 @@ a <code>data.frame</code>, it will be coerced to with <code>as.data.frame</code>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
-<dd><p>Specify the chart type. Available options:
-<code>"column"</code>, <code>"bar"</code>,
-<code>"line"</code>, <code>"step"</code>, <code>"spline"</code>,
-<code>"area"</code>, <code>"area-step"</code>, <code>"area-spline"</code>,
-<code>"pie"</code>, <code>"donut"</code>,
-<code>"radialBar"</code>, <code>"radar"</code>, <code>"scatter"</code>,
-<code>"heatmap"</code>, <code>"treemap"</code>,
-<code>"timeline"</code>, <code>"dumbbell"</code>, <code>"slope"</code>,
-<code>"boxplot"</code>, <code>"violin"</code>.</p></dd>
+<dd><p>Specify the chart type. Available options, with the aesthetics
+they use (<code>x</code> and <code>y</code> unless stated otherwise, <code>fill</code>, <code>colour</code> or <code>group</code>
+can be used to create several series):</p><ul><li><p>Bars: <code>"column"</code> (vertical bars), <code>"bar"</code> (horizontal bars).
+If <code>y</code> is not provided, observations are counted.</p></li>
+<li><p>Lines: <code>"line"</code>, <code>"spline"</code>, <code>"step"</code>, <code>"slope"</code> (two values of <code>x</code> for each <code>group</code>).</p></li>
+<li><p>Areas: <code>"area"</code>, <code>"area-spline"</code>, <code>"area-step"</code>, <code>"streamgraph"</code>,
+<code>"rangeArea"</code> (<code>x</code>, <code>ymin</code> and <code>ymax</code>).</p></li>
+<li><p>Ranges: <code>"rangeBar"</code> and <code>"timeline"</code> (<code>x</code>, <code>start</code> and <code>end</code>),
+<code>"dumbbell"</code> (<code>y</code>, <code>x</code> and <code>xend</code>).</p></li>
+<li><p>Circular: <code>"pie"</code>, <code>"donut"</code>, <code>"polarArea"</code>, <code>"radialBar"</code>
+(<code>x</code> for labels and <code>y</code> for values), <code>"radar"</code>.</p></li>
+<li><p>Points: <code>"scatter"</code>, <code>"bubble"</code> (<code>x</code>, <code>y</code> and <code>size</code> or <code>z</code>;
+<code>"scatter"</code> is converted to <code>"bubble"</code> if <code>size</code> is used).</p></li>
+<li><p>Matrices: <code>"heatmap"</code> (<code>x</code>, <code>y</code> and <code>fill</code> or <code>colour</code> for values), <code>"treemap"</code>.</p></li>
+<li><p>Distributions: <code>"boxplot"</code> and <code>"violin"</code> (a categorical and a numeric variable).</p></li>
+<li><p>Financial: <code>"candlestick"</code> (<code>x</code>, <code>open</code>, <code>high</code>, <code>low</code> and <code>close</code>),
+<code>"waterfall"</code> (<code>x</code> and <code>y</code> for the amount of each step, optionally <code>subtotal</code>
+and <code>total</code>, two logical aesthetics to add running total bars,
+see <code><a href="waterfall_opts.html">waterfall_opts()</a></code> to customize colors).</p></li>
+</ul></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

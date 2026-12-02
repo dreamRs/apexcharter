@@ -448,3 +448,30 @@ blockbusters %>%
   ax_xaxis(type = "datetime") %>% 
   ax_colors(scales::brewer_pal("qual", palette = "Set1")(5))
 ```
+
+## Waterfall
+
+Create a waterfall chart with `type = "waterfall"`: `y` is the amount of
+each step, use logical aesthetics `subtotal` and `total` to add running
+total bars (their `y` is ignored):
+
+``` r
+
+income <- data.frame(
+  step = c("Revenue", "Services", "Cost of sales", "Gross profit",
+           "Marketing", "R&D", "Taxes", "Net income"),
+  amount = c(420, 130, -190, NA, -80, -65, -45, NA),
+  subtotal = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE),
+  total = c(FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE)
+)
+
+apex(
+  data = income,
+  mapping = aes(x = step, y = amount, subtotal = subtotal, total = total),
+  type = "waterfall"
+) %>% 
+  ax_plotOptions(
+    waterfall = waterfall_opts(total = "#546E7A")
+  ) %>% 
+  ax_labs(title = "Income statement", y = "Amount (k$)")
+```
