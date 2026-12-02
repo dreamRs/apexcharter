@@ -1,7 +1,7 @@
 apexcharter 0.5.2
 ==================
 
-* Updated ApexCharts.js to 8.5.0 (see https://github.com/apexcharts/apexcharts.js/releases).
+* Updated ApexCharts.js to 8.10.0 (see https://github.com/apexcharts/apexcharts.js/releases).
 * `ax_yaxis()`/`ax_yaxis2()`: fixed options being ignored once a secondary y-axis was defined (e.g. `ax_yaxis()` or `ax_labs(y = )` after `ax_yaxis2()`). `ax_yaxis2()` now also works when no primary y-axis is defined.
 * `apex()`: argument `serie_name` was ignored for `type = "boxplot"` and `type = "violin"`.
 * `apex(type = "candlestick")`: fixed wrong dates (January 1970) when `x` is a `Date`.
