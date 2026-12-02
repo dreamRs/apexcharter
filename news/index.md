@@ -31,6 +31,11 @@
 - [`format_date()`](https://dreamrs.github.io/apexcharter/reference/format_date.md)
   now returns a numeric timestamp (milliseconds since epoch) instead of
   a JavaScript expression, and is vectorized.
+- [`format_num()`](https://dreamrs.github.io/apexcharter/reference/format_num.md):
+  `prefix`, `suffix`, `format` and `na_label` are now escaped, so they
+  can contain quotes (e.g. `suffix = " d'habitants"`). Fixed
+  `locale = "de-CH"` (thousands separator is an apostrophe), and
+  `na_label` is now also used for `undefined` values.
 
 ## apexcharter 0.5.1
 

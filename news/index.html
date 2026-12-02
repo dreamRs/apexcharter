@@ -54,6 +54,8 @@
 <li>Dates in annotations (<code><a href="../reference/add_event.html">add_event()</a></code>, <code><a href="../reference/add_event_marker.html">add_event_marker()</a></code>, <code><a href="../reference/add-shade.html">add_shade()</a></code>, <code><a href="../reference/add-shade.html">add_shade_weekend()</a></code>, <code><a href="../reference/add_point.html">add_point()</a></code>), timelines and facets scales are now converted to timestamps in R instead of using <code>new Date()</code> in the browser: this fixes a shift by the browser time zone with <code>POSIXct</code> or datetime strings. Character strings are interpreted in UTC. <code>Date</code> and <code>POSIXct</code> objects can now also be used in <code><a href="../reference/add_event.html">add_event()</a></code>/<code><a href="../reference/add-shade.html">add_shade()</a></code>.</li>
 <li>
 <code><a href="../reference/format_date.html">format_date()</a></code> now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.</li>
+<li>
+<code><a href="../reference/format_num.html">format_num()</a></code>: <code>prefix</code>, <code>suffix</code>, <code>format</code> and <code>na_label</code> are now escaped, so they can contain quotes (e.g. <code>suffix = " d'habitants"</code>). Fixed <code>locale = "de-CH"</code> (thousands separator is an apostrophe), and <code>na_label</code> is now also used for <code>undefined</code> values.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="apexcharter-051">apexcharter 0.5.1<a class="anchor" aria-label="anchor" href="#apexcharter-051"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>
