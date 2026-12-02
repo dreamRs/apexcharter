@@ -218,3 +218,58 @@ parse_violin_data <- function(.list, serie_name = NULL) {
     )
   )))
 }
+
+
+
+parse_waterfall_data <- function(.list, serie_name = NULL) {
+  x <- .list$x
+  n <- length(x)
+  if (inherits(x, c("Date", "POSIXt"))) {
+    x <- format(x)
+  } else {
+    x <- as.character(x)
+  }
+  y <- rep_len(.list$y %||% NA_real_, n)
+  subtotal <- as_flag(.list$subtotal, n)
+  total <- as_flag(.list$total, n)
+  make_data <- function(idx) {
+    lapply(
+      X = idx,
+      FUN = function(i) {
+        if (total[i]) {
+          list(x = x[i], isTotal = TRUE)
+        } else if (subtotal[i]) {
+          list(x = x[i], isSubtotal = TRUE)
+        } else {
+          list(x = x[i], y = y[i])
+        }
+      }
+    )
+  }
+  if (is.null(.list$group)) {
+    list(dropNulls(list(
+      name = serie_name,
+      data = make_data(seq_len(n))
+    )))
+  } else {
+    # groups in order of appearance, steps keep their order in data
+    group <- as.character(rep_len(.list$group, n))
+    lapply(
+      X = unique(group),
+      FUN = function(g) {
+        list(
+          name = g,
+          data = make_data(which(group == g))
+        )
+      }
+    )
+  }
+}
+
+as_flag <- function(x, n) {
+  if (is.null(x))
+    return(rep(FALSE, n))
+  x <- as.logical(x)
+  x[is.na(x)] <- FALSE
+  rep_len(x, n)
+}

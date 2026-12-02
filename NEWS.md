@@ -15,6 +15,8 @@ apexcharter 0.5.2
 * `bubble_opts()` and `boxplot_opts()`: all arguments are now optional.
 * Annotations markers: fixed `offsetX`/`offsetY` options names.
 * `ax_proxy_series()` can now update several series at once: use a list of series (each one being a list with a `data` element, and optionally `name`, `type`, ...). Passing data for a single serie still works as before.
+* `apex()`: new `type = "waterfall"`, with optional logical aesthetics `subtotal` and `total` to add running total bars. New function `waterfall_opts()` to use in `ax_plotOptions()`.
+* `apex()`: documentation of argument `type` now lists all available types and the aesthetics they use.
 
 
 

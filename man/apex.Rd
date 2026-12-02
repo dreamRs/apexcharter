@@ -23,15 +23,28 @@ a \code{data.frame}, it will be coerced to with \code{as.data.frame}.}
 
 \item{mapping}{Default list of aesthetic mappings to use for chart}
 
-\item{type}{Specify the chart type. Available options:
-\code{"column"}, \code{"bar"},
-\code{"line"}, \code{"step"}, \code{"spline"},
-\code{"area"}, \code{"area-step"}, \code{"area-spline"},
-\code{"pie"}, \code{"donut"},
-\code{"radialBar"}, \code{"radar"}, \code{"scatter"},
-\code{"heatmap"}, \code{"treemap"},
-\code{"timeline"}, \code{"dumbbell"}, \code{"slope"},
-\code{"boxplot"}, \code{"violin"}.}
+\item{type}{Specify the chart type. Available options, with the aesthetics
+they use (\code{x} and \code{y} unless stated otherwise, \code{fill}, \code{colour} or \code{group}
+can be used to create several series):
+\itemize{
+\item Bars: \code{"column"} (vertical bars), \code{"bar"} (horizontal bars).
+If \code{y} is not provided, observations are counted.
+\item Lines: \code{"line"}, \code{"spline"}, \code{"step"}, \code{"slope"} (two values of \code{x} for each \code{group}).
+\item Areas: \code{"area"}, \code{"area-spline"}, \code{"area-step"}, \code{"streamgraph"},
+\code{"rangeArea"} (\code{x}, \code{ymin} and \code{ymax}).
+\item Ranges: \code{"rangeBar"} and \code{"timeline"} (\code{x}, \code{start} and \code{end}),
+\code{"dumbbell"} (\code{y}, \code{x} and \code{xend}).
+\item Circular: \code{"pie"}, \code{"donut"}, \code{"polarArea"}, \code{"radialBar"}
+(\code{x} for labels and \code{y} for values), \code{"radar"}.
+\item Points: \code{"scatter"}, \code{"bubble"} (\code{x}, \code{y} and \code{size} or \code{z};
+\code{"scatter"} is converted to \code{"bubble"} if \code{size} is used).
+\item Matrices: \code{"heatmap"} (\code{x}, \code{y} and \code{fill} or \code{colour} for values), \code{"treemap"}.
+\item Distributions: \code{"boxplot"} and \code{"violin"} (a categorical and a numeric variable).
+\item Financial: \code{"candlestick"} (\code{x}, \code{open}, \code{high}, \code{low} and \code{close}),
+\code{"waterfall"} (\code{x} and \code{y} for the amount of each step, optionally \code{subtotal}
+and \code{total}, two logical aesthetics to add running total bars,
+see \code{\link[=waterfall_opts]{waterfall_opts()}} to customize colors).
+}}
 
 \item{...}{Other arguments passed on to methods. Not currently used.}
 

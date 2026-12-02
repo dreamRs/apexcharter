@@ -7,15 +7,26 @@
 #' @param data Default dataset to use for chart. If not already
 #'  a `data.frame`, it will be coerced to with `as.data.frame`.
 #' @param mapping Default list of aesthetic mappings to use for chart
-#' @param type Specify the chart type. Available options:
-#'  `"column"`, `"bar"`,
-#'  `"line"`, `"step"`, `"spline"`,
-#'  `"area"`, `"area-step"`, `"area-spline"`,
-#'  `"pie"`, `"donut"`,
-#'  `"radialBar"`, `"radar"`, `"scatter"`,
-#'  `"heatmap"`, `"treemap"`,
-#'  `"timeline"`, `"dumbbell"`, `"slope"`,
-#'  `"boxplot"`, `"violin"`.
+#' @param type Specify the chart type. Available options, with the aesthetics
+#'  they use (`x` and `y` unless stated otherwise, `fill`, `colour` or `group`
+#'  can be used to create several series):
+#'  * Bars: `"column"` (vertical bars), `"bar"` (horizontal bars).
+#'    If `y` is not provided, observations are counted.
+#'  * Lines: `"line"`, `"spline"`, `"step"`, `"slope"` (two values of `x` for each `group`).
+#'  * Areas: `"area"`, `"area-spline"`, `"area-step"`, `"streamgraph"`,
+#'    `"rangeArea"` (`x`, `ymin` and `ymax`).
+#'  * Ranges: `"rangeBar"` and `"timeline"` (`x`, `start` and `end`),
+#'    `"dumbbell"` (`y`, `x` and `xend`).
+#'  * Circular: `"pie"`, `"donut"`, `"polarArea"`, `"radialBar"`
+#'    (`x` for labels and `y` for values), `"radar"`.
+#'  * Points: `"scatter"`, `"bubble"` (`x`, `y` and `size` or `z`;
+#'    `"scatter"` is converted to `"bubble"` if `size` is used).
+#'  * Matrices: `"heatmap"` (`x`, `y` and `fill` or `colour` for values), `"treemap"`.
+#'  * Distributions: `"boxplot"` and `"violin"` (a categorical and a numeric variable).
+#'  * Financial: `"candlestick"` (`x`, `open`, `high`, `low` and `close`),
+#'    `"waterfall"` (`x` and `y` for the amount of each step, optionally `subtotal`
+#'    and `total`, two logical aesthetics to add running total bars,
+#'    see [waterfall_opts()] to customize colors).
 #' @param ... Other arguments passed on to methods. Not currently used.
 #' @param synchronize Give a common id to charts to synchronize them (tooltip and zoom).
 #' @param serie_name Name for the serie displayed in tooltip,
@@ -59,7 +70,8 @@ apex <- function(data, mapping,
       "candlestick",
       "boxplot",
       "violin",
-      "streamgraph"
+      "streamgraph",
+      "waterfall"
     )
   )
   data <- as.data.frame(data)
@@ -72,7 +84,7 @@ apex <- function(data, mapping,
     type <- "bubble"
   }
   mapdata <- lapply(mapping, rlang::eval_tidy, data = data)
-  type_no_compute <- c("candlestick", "boxplot", "violin", "timeline", "heatmap", "rangeArea", "rangeBar", "dumbbell", "slope")
+  type_no_compute <- c("candlestick", "boxplot", "violin", "timeline", "heatmap", "rangeArea", "rangeBar", "dumbbell", "slope", "waterfall")
   has_range_y <- all(c("ymin", "ymax") %in% names(mapdata))
   if (is.null(mapdata[["y"]]) && !has_range_y && !type %in% type_no_compute) {
     mapdata <- compute_count(mapdata)
@@ -142,6 +154,12 @@ make_series <- function(mapdata, mapping, type = NULL, serie_name = NULL, force_
     if (is.null(mapdata$group))
       mapdata$group <- serie_name %||% rlang::as_label(mapping$x)
     series <- parse_timeline_data(mapdata)
+  } else if (identical(type, "waterfall")) {
+    if (!all(c("x", "y") %in% names(mapping)))
+      stop("For waterfall charts 'x' and 'y' aesthetics must be provided.", call. = FALSE)
+    if (is.null(serie_name) && is.null(mapdata$group))
+      serie_name <- rlang::as_label(mapping$y)
+    series <- parse_waterfall_data(mapdata, serie_name = serie_name)
   } else if (isTRUE(type %in% c("dumbbell"))) {
     if (!all(c("y", "x", "xend") %in% names(mapping)))
       stop("For dumbbell charts 'x', 'xend', and 'y' aesthetics must be provided.", call. = FALSE)
