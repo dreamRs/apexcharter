@@ -45,47 +45,43 @@ HTMLWidgets.widget({
           axOpts.chart.parentHeightOffset = 0;
         }
 
-        // added events to remove minheight container
+        // Events: functions defined by the package are chained with
+        // the ones defined by the user (called first), not replacing them
         if (!axOpts.chart.hasOwnProperty("events")) {
           axOpts.chart.events = {};
         }
-        if (!axOpts.chart.events.hasOwnProperty("mounted")) {
-          axOpts.chart.events.mounted = function(chartContext, config) {
-            el.style.minHeight = 0;
-          };
-        }
-        if (!axOpts.chart.events.hasOwnProperty("updated")) {
-          axOpts.chart.events.updated = function(chartContext, config) {
-            el.style.minHeight = 0;
-          };
-        }
+        var events = axOpts.chart.events;
 
-        if (x.hasOwnProperty("shinyEvents") & HTMLWidgets.shinyMode) {
-          if (!axOpts.hasOwnProperty("chart")) {
-            axOpts.chart = {};
-          }
-          if (!axOpts.chart.hasOwnProperty("events")) {
-            axOpts.chart.events = {};
-          }
+        // remove min-height of container once chart is drawn
+        var resetMinHeight = function(chartContext, config) {
+          el.style.minHeight = 0;
+        };
+        utils.chainEvent(events, "mounted", resetMinHeight);
+        utils.chainEvent(events, "updated", resetMinHeight);
+
+        if (x.hasOwnProperty("shinyEvents") && HTMLWidgets.shinyMode) {
           if (x.shinyEvents.hasOwnProperty("click")) {
-            axOpts.chart.events.dataPointSelection = function(
+            utils.chainEvent(events, "dataPointSelection", function(
               event,
               chartContext,
               opts
             ) {
-              var options = opts;
+              var inputId = x.shinyEvents.click.inputId + ":apex_click";
               var nonEmpty = opts.selectedDataPoints.filter(function(el) {
-                return el !== null && el.length > 0;
+                return el !== null && typeof el !== "undefined" && el.length > 0;
               });
               if (nonEmpty.length > 0) {
                 var select = {};
                 for (var i = 0; i < opts.selectedDataPoints.length; i++) {
-                  if (typeof opts.selectedDataPoints[i] === "undefined") {
+                  if (
+                    typeof opts.selectedDataPoints[i] === "undefined" ||
+                    opts.selectedDataPoints[i] === null
+                  ) {
                     continue;
                   }
                   var selection = utils.getSelection(
                     chartContext,
-                    options.selectedDataPoints,
+                    opts.selectedDataPoints,
                     i
                   );
                   if (selection !== null) {
@@ -97,50 +93,48 @@ HTMLWidgets.widget({
                     }
                   }
                 }
-                if (utils.isSingleSerie(options)) {
+                if (utils.isSingleSerie(opts)) {
                   select = select[Object.keys(select)[0]];
                 }
-                Shiny.setInputValue(
-                  x.shinyEvents.click.inputId + ":apex_click",
-                  { value: select, datetime: utils.isDatetimeAxis(chartContext) }
-                );
+                Shiny.setInputValue(inputId, {
+                  value: select,
+                  datetime: utils.isDatetimeAxis(chartContext)
+                });
               } else {
-                Shiny.setInputValue(x.shinyEvents.click.inputId, null);
+                Shiny.setInputValue(inputId, null);
               }
-            };
+            });
           }
           if (x.shinyEvents.hasOwnProperty("zoomed")) {
-            axOpts.chart.events.zoomed = function(chartContext, xaxis, yaxis) {
+            // second argument is an object: { xaxis, yaxis }
+            utils.chainEvent(events, "zoomed", function(chartContext, axes) {
               var id = x.shinyEvents.zoomed.inputId;
               if (utils.isDatetimeAxis(chartContext)) {
                 id = id + ":apex_datetime";
               }
               Shiny.setInputValue(id, {
-                x: utils.getXaxis(xaxis),
-                y: utils.getYaxis(xaxis)
+                x: utils.getXaxis(axes),
+                y: utils.getYaxis(axes)
               });
-            };
+            });
           }
           if (x.shinyEvents.hasOwnProperty("selection")) {
-            axOpts.chart.events.selection = function(
-              chartContext,
-              xaxis,
-              yaxis
-            ) {
+            // second argument is an object: { xaxis, yaxis }
+            utils.chainEvent(events, "selection", function(chartContext, axes) {
               var id = x.shinyEvents.selection.inputId;
               if (utils.isDatetimeAxis(chartContext)) {
                 id = id + ":apex_datetime";
               }
               var selectionValue;
               if (x.shinyEvents.selection.type === "x") {
-                selectionValue = { x: xaxis.xaxis };
+                selectionValue = { x: axes.xaxis };
               } else if (x.shinyEvents.selection.type === "xy") {
-                selectionValue = { x: xaxis.xaxis, y: utils.getYaxis(xaxis) };
+                selectionValue = { x: axes.xaxis, y: utils.getYaxis(axes) };
               } else if (x.shinyEvents.selection.type === "y") {
-                selectionValue = { y: utils.getYaxis(xaxis) };
+                selectionValue = { y: utils.getYaxis(axes) };
               }
               Shiny.setInputValue(id, selectionValue);
-            };
+            });
           }
         }
 
@@ -152,23 +146,33 @@ HTMLWidgets.widget({
           });
         } else {
           if (x.auto_update) {
-            //console.log(x.auto_update);
+            var chart = apexchart;
+            var updated;
             if (x.auto_update.update_options) {
+              // shallow copies: don't modify axOpts
               var options = Object.assign({}, axOpts);
+              options.chart = Object.assign({}, axOpts.chart);
               delete options.series;
               delete options.chart.width;
               delete options.chart.height;
-              apexchart
-                .updateOptions(
-                  options,
-                  x.auto_update.options_redrawPaths,
-                  x.auto_update.options_animate,
-                  x.auto_update.update_synced_charts
-                );
+              updated = chart.updateOptions(
+                options,
+                x.auto_update.options_redrawPaths,
+                x.auto_update.options_animate,
+                x.auto_update.update_synced_charts
+              );
+            } else {
+              updated = Promise.resolve();
             }
-            apexchart
-              .updateSeries(axOpts.series, x.auto_update.series_animate)
-              .then(function(chart) {
+            // update series once options have been updated
+            Promise.resolve(updated)
+              .then(function() {
+                return chart.updateSeries(
+                  axOpts.series,
+                  x.auto_update.series_animate
+                );
+              })
+              .then(function() {
                 utils.exportChart(x, chart);
               });
           } else {
@@ -186,6 +190,9 @@ HTMLWidgets.widget({
       },
 
       resize: function(width, height) {
+        if (apexchart === null) {
+          return;
+        }
         apexchart.updateOptions({
           chart: {
             width: width,
@@ -202,7 +209,7 @@ if (HTMLWidgets.shinyMode) {
   // update serie
   Shiny.addCustomMessageHandler("update-apexchart-series", function(obj) {
     var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined") {
+    if (typeof chart != "undefined" && chart !== null) {
       chart.updateSeries(
         [
           {
@@ -217,7 +224,7 @@ if (HTMLWidgets.shinyMode) {
   // update options
   Shiny.addCustomMessageHandler("update-apexchart-options", function(obj) {
     var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined") {
+    if (typeof chart != "undefined" && chart !== null) {
       var options = obj.data.options;
       var evals = obj.data.evals;
       if (!(evals instanceof Array)) evals = [evals];
@@ -231,7 +238,7 @@ if (HTMLWidgets.shinyMode) {
   // toggle series
   Shiny.addCustomMessageHandler("update-apexchart-toggle-series", function(obj) {
     var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined") {
+    if (typeof chart != "undefined" && chart !== null) {
       var seriesName = obj.data.seriesName;
       for(var i = 0; i < seriesName.length; i++) {
         chart.toggleSeries(seriesName[i]);

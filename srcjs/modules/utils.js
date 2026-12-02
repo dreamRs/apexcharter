@@ -2,17 +2,33 @@
 export function getWidget(id) {
   var htmlWidgetsObj = HTMLWidgets.find("#" + id);
   var widgetObj;
-  if (typeof htmlWidgetsObj !== "undefined") {
+  if (typeof htmlWidgetsObj !== "undefined" && htmlWidgetsObj !== null) {
     widgetObj = htmlWidgetsObj.getChart();
   }
   return widgetObj;
+}
+
+// Add a function to an event without overriding an existing one:
+// existing function (defined by user) is called first, then fn.
+export function chainEvent(events, name, fn) {
+  var existing = events[name];
+  if (typeof existing === "function") {
+    events[name] = function() {
+      var result = existing.apply(this, arguments);
+      fn.apply(this, arguments);
+      return result;
+    };
+  } else {
+    events[name] = fn;
+  }
+  return events;
 }
 
 export function isSingleSerie(options) {
   var typeLabels = ["pie", "radialBar", "donut"];
   var lab = typeLabels.indexOf(options.w.config.chart.type) > -1;
   var single = options.w.config.series.length === 1;
-  return lab | single;
+  return lab || single;
 }
 
 export function isDatetimeAxis(chartContext) {
@@ -28,39 +44,93 @@ export function isDatetimeAxis(chartContext) {
   }
 }
 
+// Get x value of a data point, data can be:
+//  - an object: { x: ..., y: ... }
+//  - an array: [x, y]
+//  - a single value (x is then a category / label)
+function getPointX(chartContext, val, index) {
+  if (val === null || typeof val === "undefined") {
+    return null;
+  }
+  if (Array.isArray(val)) {
+    return val[0];
+  }
+  if (typeof val === "object") {
+    return val.hasOwnProperty("x") ? val.x : null;
+  }
+  var labels = getLabels(chartContext);
+  if (labels !== null && typeof labels[index] !== "undefined") {
+    return labels[index];
+  }
+  return val;
+}
+
+// Get x and y values of a data point (scatter and bubble charts)
+function getPointXY(val) {
+  if (val === null || typeof val === "undefined") {
+    return { x: null, y: null };
+  }
+  if (Array.isArray(val)) {
+    return { x: val[0], y: val[1] };
+  }
+  if (typeof val === "object") {
+    return { x: val.x, y: val.y };
+  }
+  return { x: null, y: val };
+}
+
+function getLabels(chartContext) {
+  if (
+    chartContext.w &&
+    chartContext.w.globals &&
+    Array.isArray(chartContext.w.globals.labels) &&
+    chartContext.w.globals.labels.length > 0
+  ) {
+    return chartContext.w.globals.labels;
+  }
+  if (
+    chartContext.opts &&
+    chartContext.opts.xaxis &&
+    Array.isArray(chartContext.opts.xaxis.categories)
+  ) {
+    return chartContext.opts.xaxis.categories;
+  }
+  return null;
+}
+
 export function getSelection(chartContext, selectedDataPoints, serieIndex) {
   var typeLabels = ["pie", "radialBar", "donut"];
   var typeXY = ["scatter", "bubble"];
+  var type = chartContext.opts.chart.type;
+  var points = selectedDataPoints[serieIndex];
+  if (typeof points === "undefined" || points === null) {
+    return null;
+  }
   var selected;
-  if (typeLabels.indexOf(chartContext.opts.chart.type) > -1) {
+  if (typeLabels.indexOf(type) > -1) {
     var labels = chartContext.opts.labels;
-    selected = selectedDataPoints[serieIndex].map(function(index) {
+    selected = points.map(function(index) {
       return labels[index];
     });
   } else {
     var data = chartContext.opts.series[serieIndex].data;
-    selected = selectedDataPoints[serieIndex].map(function(index) {
-      var val = data[index];
-      if (typeXY.indexOf(chartContext.opts.chart.type) < 0) {
-        if (val.hasOwnProperty("x")) {
-          val = val.x;
-        } else {
-          val = val[0];
-        }
-      }
-      return val;
-    });
-  }
-  //console.log(selected);
-  if (typeXY.indexOf(chartContext.opts.chart.type) > -1) {
-    selected = {
-      x: selected.map(function(obj) {
-        return obj.x;
-      }),
-      y: selected.map(function(obj) {
-        return obj.y;
-      })
-    };
+    if (typeXY.indexOf(type) > -1) {
+      var xy = points.map(function(index) {
+        return getPointXY(data[index]);
+      });
+      selected = {
+        x: xy.map(function(obj) {
+          return obj.x;
+        }),
+        y: xy.map(function(obj) {
+          return obj.y;
+        })
+      };
+    } else {
+      selected = points.map(function(index) {
+        return getPointX(chartContext, data[index], index);
+      });
+    }
   }
   if (typeof selected == "undefined") {
     selected = null;
@@ -77,6 +147,9 @@ export function getYaxis(axis) {
     } else {
       y_axis = axis.yaxis[0];
     }
+    if (typeof y_axis === "undefined" || y_axis === null) {
+      return yzoom;
+    }
     if (y_axis.hasOwnProperty("min") && typeof y_axis.min !== "undefined") {
       yzoom.min = y_axis.min;
     }
@@ -89,7 +162,7 @@ export function getYaxis(axis) {
 
 export function getXaxis(axis) {
   var xzoom = { min: null, max: null };
-  if (typeof axis.xaxis !== "undefined") {
+  if (typeof axis.xaxis !== "undefined" && axis.xaxis !== null) {
     var x_axis = axis.xaxis;
     if (x_axis.hasOwnProperty("min") && typeof x_axis.min !== "undefined") {
       xzoom.min = x_axis.min;
@@ -101,14 +174,28 @@ export function getXaxis(axis) {
   return xzoom;
 }
 
+// Delay before exporting chart: wait for animations to end
+function exportDelay(chart) {
+  try {
+    var animations = chart.w.config.chart.animations;
+    if (animations && animations.enabled === false) {
+      return 0;
+    }
+    var speed = animations && typeof animations.speed === "number" ? animations.speed : 800;
+    return speed + 200;
+  } catch (e) {
+    return 1000;
+  }
+}
+
 export function exportChart(x, chart) {
-  if (x.hasOwnProperty("shinyEvents") & HTMLWidgets.shinyMode) {
+  if (x.hasOwnProperty("shinyEvents") && HTMLWidgets.shinyMode) {
     if (x.shinyEvents.hasOwnProperty("export")) {
       setTimeout(function() {
         chart.dataURI().then(function(imgURI) {
           Shiny.setInputValue(x.shinyEvents.export.inputId, imgURI);
         });
-      }, 1000);
+      }, exportDelay(chart));
     }
   }
 }
