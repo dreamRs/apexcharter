@@ -49,6 +49,8 @@
 <code><a href="../reference/ax_yaxis.html">ax_yaxis()</a></code>/<code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code>: fixed options being ignored once a secondary y-axis was defined (e.g. <code><a href="../reference/ax_yaxis.html">ax_yaxis()</a></code> or <code>ax_labs(y = )</code> after <code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code>). <code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code> now also works when no primary y-axis is defined.</li>
 <li>
 <code><a href="../reference/apex.html">apex()</a></code>: argument <code>serie_name</code> was ignored for <code>type = "boxplot"</code> and <code>type = "violin"</code>.</li>
+<li>
+<code>apex(type = "candlestick")</code>: fixed wrong dates (January 1970) when <code>x</code> is a <code>Date</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="apexcharter-051">apexcharter 0.5.1<a class="anchor" aria-label="anchor" href="#apexcharter-051"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>

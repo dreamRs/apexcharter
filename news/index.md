@@ -14,6 +14,8 @@
 - [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
   argument `serie_name` was ignored for `type = "boxplot"` and
   `type = "violin"`.
+- `apex(type = "candlestick")`: fixed wrong dates (January 1970) when
+  `x` is a `Date`.
 
 ## apexcharter 0.5.1
 
