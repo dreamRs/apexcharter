@@ -11,6 +11,9 @@
   [`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md)).
   [`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md)
   now also works when no primary y-axis is defined.
+- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  argument `serie_name` was ignored for `type = "boxplot"` and
+  `type = "violin"`.
 
 ## apexcharter 0.5.1
 
