@@ -183,7 +183,7 @@
   : Events options
 
 - [`format_date()`](https://dreamrs.github.io/apexcharter/reference/format_date.md)
-  : Format date in JS
+  : Convert dates to JavaScript timestamps
 
 - [`format_num()`](https://dreamrs.github.io/apexcharter/reference/format_num.md)
   : Format numbers (with D3)

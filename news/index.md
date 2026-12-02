@@ -16,6 +16,21 @@
   `type = "violin"`.
 - `apex(type = "candlestick")`: fixed wrong dates (January 1970) when
   `x` is a `Date`.
+- Dates in annotations
+  ([`add_event()`](https://dreamrs.github.io/apexcharter/reference/add_event.md),
+  [`add_event_marker()`](https://dreamrs.github.io/apexcharter/reference/add_event_marker.md),
+  [`add_shade()`](https://dreamrs.github.io/apexcharter/reference/add-shade.md),
+  [`add_shade_weekend()`](https://dreamrs.github.io/apexcharter/reference/add-shade.md),
+  [`add_point()`](https://dreamrs.github.io/apexcharter/reference/add_point.md)),
+  timelines and facets scales are now converted to timestamps in R
+  instead of using `new Date()` in the browser: this fixes a shift by
+  the browser time zone with `POSIXct` or datetime strings. Character
+  strings are interpreted in UTC. `Date` and `POSIXct` objects can now
+  also be used in
+  [`add_event()`](https://dreamrs.github.io/apexcharter/reference/add_event.md)/[`add_shade()`](https://dreamrs.github.io/apexcharter/reference/add-shade.md).
+- [`format_date()`](https://dreamrs.github.io/apexcharter/reference/format_date.md)
+  now returns a numeric timestamp (milliseconds since epoch) instead of
+  a JavaScript expression, and is vectorized.
 
 ## apexcharter 0.5.1
 

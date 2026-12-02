@@ -51,6 +51,9 @@
 <code><a href="../reference/apex.html">apex()</a></code>: argument <code>serie_name</code> was ignored for <code>type = "boxplot"</code> and <code>type = "violin"</code>.</li>
 <li>
 <code>apex(type = "candlestick")</code>: fixed wrong dates (January 1970) when <code>x</code> is a <code>Date</code>.</li>
+<li>Dates in annotations (<code><a href="../reference/add_event.html">add_event()</a></code>, <code><a href="../reference/add_event_marker.html">add_event_marker()</a></code>, <code><a href="../reference/add-shade.html">add_shade()</a></code>, <code><a href="../reference/add-shade.html">add_shade_weekend()</a></code>, <code><a href="../reference/add_point.html">add_point()</a></code>), timelines and facets scales are now converted to timestamps in R instead of using <code>new Date()</code> in the browser: this fixes a shift by the browser time zone with <code>POSIXct</code> or datetime strings. Character strings are interpreted in UTC. <code>Date</code> and <code>POSIXct</code> objects can now also be used in <code><a href="../reference/add_event.html">add_event()</a></code>/<code><a href="../reference/add-shade.html">add_shade()</a></code>.</li>
+<li>
+<code><a href="../reference/format_date.html">format_date()</a></code> now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="apexcharter-051">apexcharter 0.5.1<a class="anchor" aria-label="anchor" href="#apexcharter-051"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>
