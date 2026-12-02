@@ -210,14 +210,12 @@ if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("update-apexchart-series", function(obj) {
     var chart = utils.getWidget(obj.id);
     if (typeof chart != "undefined" && chart !== null) {
-      chart.updateSeries(
-        [
-          {
-            data: obj.data.newSeries
-          }
-        ],
-        obj.data.animate
-      );
+      var series = obj.data.series;
+      if (typeof series === "undefined") {
+        // previous message format: data for a single serie
+        series = [{ data: obj.data.newSeries }];
+      }
+      chart.updateSeries(series, obj.data.animate);
     }
   });
 

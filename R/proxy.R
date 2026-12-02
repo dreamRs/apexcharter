@@ -69,7 +69,12 @@ apexchartProxy <- function(shinyId, session = shiny::getDefaultReactiveDomain())
 #' @description Allows you to update the series array overriding the existing one.
 #'
 #' @param proxy A \code{apexchartProxy} \code{htmlwidget} object.
-#' @param newSeries The series array to override the existing one.
+#' @param newSeries New series to use, can be:
+#'  * a list of series, each one being a list with at least a `data` element
+#'    (and optionally `name`, `type`, ...): all series are replaced;
+#'  * a single serie: a named list with a `data` element;
+#'  * data for a single serie (e.g. the result of [parse_df()] or a numeric vector):
+#'    all series are replaced by one serie (without name).
 #' @param animate Should the chart animate on re-rendering.
 #'
 #' @export
@@ -129,6 +134,12 @@ apexchartProxy <- function(shinyId, session = shiny::getDefaultReactiveDomain())
 #'         )
 #'     })
 #'
+#'     # To update several series, use a list of series, e.g.:
+#'     # ax_proxy_series(proxy, list(
+#'     #   list(name = "serie 1", data = parse_df(df1)),
+#'     #   list(name = "serie 2", data = parse_df(df2))
+#'     # ))
+#'
 #'   }
 #'
 #'   shinyApp(ui, server)
@@ -138,8 +149,31 @@ ax_proxy_series <- function(proxy, newSeries, animate = TRUE) {
   .ax_proxy2(
     proxy = proxy,
     name = "series",
-    l = list(newSeries = newSeries, animate = animate)
+    l = list(series = as_series_list(newSeries), animate = animate)
   )
+}
+
+# Normalize input of ax_proxy_series() to a list of series
+# (as expected by ApexCharts' updateSeries() method)
+as_series_list <- function(x) {
+  is_serie <- function(s) {
+    is.list(s) && !is.data.frame(s) && isTRUE("data" %in% names(s))
+  }
+  keep_array <- function(serie) {
+    # avoid auto-unboxing data of length one in JSON
+    if (is.atomic(serie$data) && length(serie$data) == 1)
+      serie$data <- I(serie$data)
+    serie
+  }
+  if (is_serie(x)) {
+    series <- list(x)
+  } else if (is.list(x) && !is.data.frame(x) && length(x) > 0 &&
+             is.null(names(x)) && all(vapply(x, is_serie, logical(1)))) {
+    series <- x
+  } else {
+    series <- list(list(data = x))
+  }
+  lapply(series, keep_array)
 }
 
 

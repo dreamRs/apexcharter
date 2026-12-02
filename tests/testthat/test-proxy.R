@@ -51,6 +51,42 @@ test_that("ax_proxy_series works", {
   expect_is(session$lastCustomMessage, "list")
   expect_identical(session$lastCustomMessage$type, "update-apexchart-series")
   expect_identical(session$lastCustomMessage$message$id, "chart")
+  expect_identical(
+    session$lastCustomMessage$message$data$series,
+    list(list(data = 1:10))
+  )
+})
+
+
+test_that("ax_proxy_series works with several series", {
+  series <- list(
+    list(name = "a", data = 1:3),
+    list(name = "b", data = 4:6, type = "line")
+  )
+  expect_identical(as_series_list(series), series)
+})
+
+test_that("ax_proxy_series works with a single serie", {
+  serie <- list(name = "a", data = 1:3)
+  expect_identical(as_series_list(serie), list(serie))
+})
+
+test_that("ax_proxy_series works with data from parse_df()", {
+  data <- parse_df(data.frame(x = c("a", "b"), y = 1:2))
+  expect_identical(as_series_list(data), list(list(data = data)))
+  data <- parse_df(data.frame(x = c("a", "b"), y = 1:2), add_names = TRUE)
+  expect_identical(as_series_list(data), list(list(data = data)))
+})
+
+test_that("ax_proxy_series keeps data of length one as an array", {
+  res <- as_series_list(5)
+  expect_true(inherits(res[[1]]$data, "AsIs"))
+  expect_identical(
+    as.character(jsonlite::toJSON(res, auto_unbox = TRUE)),
+    '[{"data":[5]}]'
+  )
+  res <- as_series_list(list(list(name = "a", data = 5)))
+  expect_true(inherits(res[[1]]$data, "AsIs"))
 })
 
 

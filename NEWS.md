@@ -14,6 +14,7 @@ apexcharter 0.5.2
 * `ax_forecast_data_points()` and `ax_nodata()`: additional arguments in `...` are now passed to ApexCharts.
 * `bubble_opts()` and `boxplot_opts()`: all arguments are now optional.
 * Annotations markers: fixed `offsetX`/`offsetY` options names.
+* `ax_proxy_series()` can now update several series at once: use a list of series (each one being a list with a `data` element, and optionally `name`, `type`, ...). Passing data for a single serie still works as before.
 
 
 

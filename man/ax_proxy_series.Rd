@@ -9,7 +9,14 @@ ax_proxy_series(proxy, newSeries, animate = TRUE)
 \arguments{
 \item{proxy}{A \code{apexchartProxy} \code{htmlwidget} object.}
 
-\item{newSeries}{The series array to override the existing one.}
+\item{newSeries}{New series to use, can be:
+\itemize{
+\item a list of series, each one being a list with at least a \code{data} element
+(and optionally \code{name}, \code{type}, ...): all series are replaced;
+\item a single serie: a named list with a \code{data} element;
+\item data for a single serie (e.g. the result of \code{\link[=parse_df]{parse_df()}} or a numeric vector):
+all series are replaced by one serie (without name).
+}}
 
 \item{animate}{Should the chart animate on re-rendering.}
 }
@@ -70,6 +77,12 @@ if (interactive()) {
           T
         )
     })
+
+    # To update several series, use a list of series, e.g.:
+    # ax_proxy_series(proxy, list(
+    #   list(name = "serie 1", data = parse_df(df1)),
+    #   list(name = "serie 2", data = parse_df(df2))
+    # ))
 
   }
 
