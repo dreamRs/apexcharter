@@ -56,7 +56,7 @@
 <li>
 <code><a href="../reference/format_date.html">format_date()</a></code> now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.</li>
 <li>
-<code><a href="../reference/format_num.html">format_num()</a></code>: <code>prefix</code>, <code>suffix</code>, <code>format</code> and <code>na_label</code> are now escaped, so they can contain quotes (e.g. <code>suffix = " d'habitants"</code>). Fixed <code>locale = "de-CH"</code> (thousands separator is an apostrophe), and <code>na_label</code> is now also used for <code>undefined</code> values.</li>
+<code><a href="../reference/format_num.html">format_num()</a></code>: <code>prefix</code>, <code>suffix</code>, <code>format</code> and <code>na_label</code> are now escaped, so they can contain quotes (e.g. <code>suffix = " d'habitants"</code>) (<code>NULL</code> is still accepted for <code>prefix</code> and <code>suffix</code>). Fixed <code>locale = "de-CH"</code> (thousands separator is an apostrophe), and <code>na_label</code> is now also used for <code>undefined</code> values.</li>
 <li>
 <code>apex(type = "heatmap")</code>: missing <code>x</code> aesthetic is now correctly detected.</li>
 <li>

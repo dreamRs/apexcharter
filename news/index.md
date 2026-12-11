@@ -33,9 +33,10 @@
   a JavaScript expression, and is vectorized.
 - [`format_num()`](https://dreamrs.github.io/apexcharter/reference/format_num.md):
   `prefix`, `suffix`, `format` and `na_label` are now escaped, so they
-  can contain quotes (e.g. `suffix = " d'habitants"`). Fixed
-  `locale = "de-CH"` (thousands separator is an apostrophe), and
-  `na_label` is now also used for `undefined` values.
+  can contain quotes (e.g. `suffix = " d'habitants"`) (`NULL` is still
+  accepted for `prefix` and `suffix`). Fixed `locale = "de-CH"`
+  (thousands separator is an apostrophe), and `na_label` is now also
+  used for `undefined` values.
 - `apex(type = "heatmap")`: missing `x` aesthetic is now correctly
   detected.
 - [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
