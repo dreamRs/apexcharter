@@ -21,6 +21,8 @@ format_num <- function(format,
                        locale = "en-US",
                        na_label = "-") {
   check_locale_d3(locale)
+  if (is.null(prefix)) prefix <- ""
+  if (is.null(suffix)) suffix <- ""
   path <- system.file(file.path("d3-format-locale", paste0(locale, ".json")), package = "apexcharter")
   # JSON is valid JavaScript: locale definition is used as an object literal
   locale <- paste(readLines(con = path, encoding = "UTF-8", warn = FALSE), collapse = "")

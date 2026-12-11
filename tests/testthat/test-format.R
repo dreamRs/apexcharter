@@ -37,3 +37,11 @@ test_that("js_string returns a quoted JavaScript string", {
   expect_error(js_string(c("a", "b")))
   expect_error(js_string(NA))
 })
+
+
+test_that("format_num accepts NULL for prefix and suffix", {
+  expect_identical(
+    format_num(",", prefix = NULL, suffix = NULL),
+    format_num(",", prefix = "", suffix = "")
+  )
+})
