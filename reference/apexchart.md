@@ -10,7 +10,8 @@ apexchart(
   auto_update = TRUE,
   width = NULL,
   height = NULL,
-  elementId = NULL
+  elementId = NULL,
+  lazy = getOption("apex.lazy", default = FALSE)
 )
 ```
 
@@ -34,6 +35,17 @@ apexchart(
 - elementId:
 
   Use an explicit element ID for the widget.
+
+- lazy:
+
+  Draw the chart only when it gets close to the visible part of the
+  page, instead of when the page is loaded. Useful when a page contains
+  many charts (long report, Shiny tab with lots of charts): the page is
+  displayed faster, and charts are drawn while scrolling. Default value
+  can be changed for all charts with `options("apex.lazy" = TRUE)`.
+  Updates made with a proxy (see
+  [`ax_proxy_series()`](https://dreamrs.github.io/apexcharter/reference/ax_proxy_series.md))
+  on a chart not drawn yet are applied once the chart is drawn.
 
 ## Value
 
@@ -65,7 +77,7 @@ apexchart(ax_opts = list(
   )
 ))
 
-{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[47,31,68,73,69]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false},"evals":[],"jsHooks":[]}
+{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[47,31,68,73,69]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false,"lazy":false},"evals":[],"jsHooks":[]}
 
 # Or use apexchart() to initialize the chart
 # before passing parameters
@@ -82,5 +94,5 @@ apexchart() %>%
     categories = LETTERS[1:5]
   )
 
-{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[5,24,79,77,2]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false},"evals":[],"jsHooks":[]}
+{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[5,24,79,77,2]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false,"lazy":false},"evals":[],"jsHooks":[]}
 ```

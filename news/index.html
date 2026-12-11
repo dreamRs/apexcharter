@@ -74,6 +74,8 @@
 <code><a href="../reference/apex.html">apex()</a></code>: new <code>type = "waterfall"</code>, with optional logical aesthetics <code>subtotal</code> and <code>total</code> to add running total bars. New function <code><a href="../reference/waterfall_opts.html">waterfall_opts()</a></code> to use in <code><a href="../reference/ax_plotOptions.html">ax_plotOptions()</a></code>.</li>
 <li>
 <code><a href="../reference/apex.html">apex()</a></code>: documentation of argument <code>type</code> now lists all available types and the aesthetics they use.</li>
+<li>
+<code><a href="../reference/apexchart.html">apexchart()</a></code> and <code><a href="../reference/apex.html">apex()</a></code>: new argument <code>lazy</code> to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling). Default value can be set for all charts with <code>options("apex.lazy" = TRUE)</code>. Updates from proxies (<code><a href="../reference/ax_proxy_series.html">ax_proxy_series()</a></code>, <code><a href="../reference/ax_proxy_options.html">ax_proxy_options()</a></code>, <code>ax_proxy_toggle_series()</code>) sent before a chart is drawn are now applied once the chart is drawn, instead of being ignored.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="apexcharter-051">apexcharter 0.5.1<a class="anchor" aria-label="anchor" href="#apexcharter-051"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>

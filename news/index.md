@@ -68,6 +68,18 @@
 - [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
   documentation of argument `type` now lists all available types and the
   aesthetics they use.
+- [`apexchart()`](https://dreamrs.github.io/apexcharter/reference/apexchart.md)
+  and
+  [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  new argument `lazy` to draw the chart only when it gets close to the
+  visible part of the page, useful when a page contains many charts (the
+  page is displayed faster, charts are drawn while scrolling). Default
+  value can be set for all charts with `options("apex.lazy" = TRUE)`.
+  Updates from proxies
+  ([`ax_proxy_series()`](https://dreamrs.github.io/apexcharter/reference/ax_proxy_series.md),
+  [`ax_proxy_options()`](https://dreamrs.github.io/apexcharter/reference/ax_proxy_options.md),
+  `ax_proxy_toggle_series()`) sent before a chart is drawn are now
+  applied once the chart is drawn, instead of being ignored.
 
 ## apexcharter 0.5.1
 

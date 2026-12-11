@@ -11,6 +11,7 @@ Data used are from `ggplot2` package.
 library(ggplot2)
 library(scales)
 library(apexcharter)
+options("apex.lazy" = TRUE)
 ```
 
 ## Bar charts

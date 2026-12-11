@@ -55,7 +55,8 @@
 <span>  auto_update <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  height <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  elementId <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  elementId <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  lazy <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"apex.lazy"</span>, default <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -79,6 +80,17 @@ use <code><a href="config_update.html">config_update()</a></code> for more contr
 
 <dt id="arg-elementid">elementId<a class="anchor" aria-label="anchor" href="#arg-elementid"></a></dt>
 <dd><p>Use an explicit element ID for the widget.</p></dd>
+
+
+<dt id="arg-lazy">lazy<a class="anchor" aria-label="anchor" href="#arg-lazy"></a></dt>
+<dd><p>Draw the chart only when it gets close to the visible part
+of the page, instead of when the page is loaded. Useful when a page
+contains many charts (long report, Shiny tab with lots of charts):
+the page is displayed faster, and charts are drawn while scrolling.
+Default value can be changed for all charts with
+<code>options("apex.lazy" = TRUE)</code>. Updates made with a proxy (see
+<code><a href="ax_proxy_series.html">ax_proxy_series()</a></code>) on a chart not drawn yet are applied once the chart
+is drawn.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -110,7 +122,7 @@ use <code><a href="config_update.html">config_update()</a></code> for more contr
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span></span></span>
 <div id="htmlwidget-4211ee8e5b9f7bea17a6" style="width:700px;height:432.632880098888px;" class="apexcharter html-widget"></div>
-<script type="application/json" data-for="htmlwidget-4211ee8e5b9f7bea17a6">{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[47,31,68,73,69]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
+<script type="application/json" data-for="htmlwidget-4211ee8e5b9f7bea17a6">{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[47,31,68,73,69]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false,"lazy":false},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Or use apexchart() to initialize the chart</span></span></span>
 <span class="r-in"><span><span class="co"># before passing parameters</span></span></span>
@@ -127,7 +139,7 @@ use <code><a href="config_update.html">config_update()</a></code> for more contr
 <span class="r-in"><span>    categories <span class="op">=</span> <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <div id="htmlwidget-59344719eea48f3263a0" style="width:700px;height:432.632880098888px;" class="apexcharter html-widget"></div>
-<script type="application/json" data-for="htmlwidget-59344719eea48f3263a0">{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[5,24,79,77,2]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false},"evals":[],"jsHooks":[]}</script></code></pre></div>
+<script type="application/json" data-for="htmlwidget-59344719eea48f3263a0">{"x":{"ax_opts":{"chart":{"type":"bar"},"series":[{"name":"Example","data":[5,24,79,77,2]}],"xaxis":{"categories":["A","B","C","D","E"]}},"auto_update":{"series_animate":true,"update_options":false,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":false,"lazy":false},"evals":[],"jsHooks":[]}</script></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
