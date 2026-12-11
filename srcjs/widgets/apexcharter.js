@@ -5,6 +5,7 @@ import "apexcharts/features/renderer-canvas";
 //import "apexcharts/features/streamgraph";
 import {format, formatLocale} from "d3-format";
 import * as utils from "../modules/utils";
+import * as lazy from "../modules/lazy";
 import "../css/apexcharter.css";
 
 //window['d3.format'] = format;
@@ -21,9 +22,24 @@ HTMLWidgets.widget({
   factory: function(el, width, height) {
     var axOpts;
     var apexchart = null;
+    // functions waiting for the chart to be drawn (e.g. updates from a proxy)
+    var onReady = [];
 
-    return {
+    var widget = {
       renderValue: function(x) {
+        // Lazy rendering: draw the chart only when it gets close to the viewport
+        if (apexchart === null && x.lazy === true && lazy.isSupported()) {
+          lazy.whenVisible(el, function() {
+            widget.draw(x);
+          });
+          return;
+        }
+        lazy.cancel(el);
+        widget.draw(x);
+      },
+
+      // Draw the chart, or update it if it already exists
+      draw: function(x) {
         // Global options
         axOpts = x.ax_opts;
 
@@ -143,6 +159,11 @@ HTMLWidgets.widget({
           apexchart = new ApexCharts(el, axOpts);
           apexchart.render().then(function() {
             utils.exportChart(x, apexchart);
+            var callbacks = onReady;
+            onReady = [];
+            callbacks.forEach(function(fn) {
+              fn(apexchart);
+            });
           });
         } else {
           if (x.auto_update) {
@@ -189,6 +210,15 @@ HTMLWidgets.widget({
         return apexchart;
       },
 
+      // Call fn(chart) once the chart is drawn (now if it already is)
+      whenReady: function(fn) {
+        if (apexchart !== null) {
+          fn(apexchart);
+        } else {
+          onReady.push(fn);
+        }
+      },
+
       resize: function(width, height) {
         if (apexchart === null) {
           return;
@@ -201,6 +231,7 @@ HTMLWidgets.widget({
         });
       }
     };
+    return widget;
   }
 });
 
@@ -208,21 +239,19 @@ HTMLWidgets.widget({
 if (HTMLWidgets.shinyMode) {
   // update serie
   Shiny.addCustomMessageHandler("update-apexchart-series", function(obj) {
-    var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined" && chart !== null) {
+    utils.whenChartReady(obj.id, function(chart) {
       var series = obj.data.series;
       if (typeof series === "undefined") {
         // previous message format: data for a single serie
         series = [{ data: obj.data.newSeries }];
       }
       chart.updateSeries(series, obj.data.animate);
-    }
+    });
   });
 
   // update options
   Shiny.addCustomMessageHandler("update-apexchart-options", function(obj) {
-    var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined" && chart !== null) {
+    utils.whenChartReady(obj.id, function(chart) {
       var options = obj.data.options;
       var evals = obj.data.evals;
       if (!(evals instanceof Array)) evals = [evals];
@@ -230,17 +259,16 @@ if (HTMLWidgets.shinyMode) {
           window.HTMLWidgets.evaluateStringMember(options, evals[k]);
       }
       chart.updateOptions(options);
-    }
+    });
   });
 
   // toggle series
   Shiny.addCustomMessageHandler("update-apexchart-toggle-series", function(obj) {
-    var chart = utils.getWidget(obj.id);
-    if (typeof chart != "undefined" && chart !== null) {
+    utils.whenChartReady(obj.id, function(chart) {
       var seriesName = obj.data.seriesName;
       for(var i = 0; i < seriesName.length; i++) {
         chart.toggleSeries(seriesName[i]);
       }
-    }
+    });
   });
 }

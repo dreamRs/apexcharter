@@ -14,7 +14,8 @@ apex(
   serie_name = NULL,
   width = NULL,
   height = NULL,
-  elementId = NULL
+  elementId = NULL,
+  lazy = getOption("apex.lazy", default = FALSE)
 )
 }
 \arguments{
@@ -60,6 +61,15 @@ only used for single serie.}
 \item{width, height}{A numeric input in pixels.}
 
 \item{elementId}{Use an explicit element ID for the widget.}
+
+\item{lazy}{Draw the chart only when it gets close to the visible part
+of the page, instead of when the page is loaded. Useful when a page
+contains many charts (long report, Shiny tab with lots of charts):
+the page is displayed faster, and charts are drawn while scrolling.
+Default value can be changed for all charts with
+\code{options("apex.lazy" = TRUE)}. Updates made with a proxy (see
+\code{\link[=ax_proxy_series]{ax_proxy_series()}}) on a chart not drawn yet are applied once the chart
+is drawn.}
 }
 \value{
 An \code{\link[=apexchart]{apexchart()}} \code{htmlwidget} object.

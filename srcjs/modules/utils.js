@@ -8,6 +8,21 @@ export function getWidget(id) {
   return widgetObj;
 }
 
+// Call callback(chart) once the chart with this id is drawn: charts
+// rendered lazily (or not rendered yet) are drawn later, updates are
+// then applied after the first rendering instead of being lost.
+export function whenChartReady(id, callback) {
+  var htmlWidgetsObj = HTMLWidgets.find("#" + id);
+  if (typeof htmlWidgetsObj === "undefined" || htmlWidgetsObj === null) {
+    return;
+  }
+  htmlWidgetsObj.whenReady(function(chart) {
+    if (typeof chart !== "undefined" && chart !== null) {
+      callback(chart);
+    }
+  });
+}
+
 // Add a function to an event without overriding an existing one:
 // existing function (defined by user) is called first, then fn.
 export function chainEvent(events, name, fn) {

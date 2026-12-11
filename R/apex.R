@@ -50,7 +50,8 @@ apex <- function(data, mapping,
                  serie_name = NULL,
                  width = NULL,
                  height = NULL,
-                 elementId = NULL) {
+                 elementId = NULL,
+                 lazy = getOption("apex.lazy", default = FALSE)) {
   type <- match.arg(
     arg = type,
     choices = c(
@@ -117,7 +118,8 @@ apex <- function(data, mapping,
     width = width,
     height = height,
     elementId = elementId,
-    auto_update = auto_update
+    auto_update = auto_update,
+    lazy = lazy
   )
   if (inherits(mapdata$x, c("character", "Date", "POSIXt", "numeric", "integer")) & length(mapdata$x) > 0) {
     ax$x$xaxis <- list(

@@ -17,6 +17,7 @@ apexcharter 0.5.2
 * `ax_proxy_series()` can now update several series at once: use a list of series (each one being a list with a `data` element, and optionally `name`, `type`, ...). Passing data for a single serie still works as before.
 * `apex()`: new `type = "waterfall"`, with optional logical aesthetics `subtotal` and `total` to add running total bars. New function `waterfall_opts()` to use in `ax_plotOptions()`.
 * `apex()`: documentation of argument `type` now lists all available types and the aesthetics they use.
+* `apexchart()` and `apex()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling). Default value can be set for all charts with `options("apex.lazy" = TRUE)`. Updates from proxies (`ax_proxy_series()`, `ax_proxy_options()`, `ax_proxy_toggle_series()`) sent before a chart is drawn are now applied once the chart is drawn, instead of being ignored.
 
 
 
