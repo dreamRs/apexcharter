@@ -3,31 +3,31 @@
   "options": {
     "months": [
       "janvier",
-      "f\u00e9vrier",
+      "février",
       "mars",
       "avril",
       "mai",
       "juin",
       "juillet",
-      "ao\u00fbt",
+      "août",
       "septembre",
       "octobre",
       "novembre",
-      "d\u00e9cembre"
+      "décembre"
     ],
     "shortMonths": [
       "janv.",
-      "f\u00e9vr.",
+      "févr.",
       "mars",
       "avr.",
       "mai",
       "juin",
       "juill.",
-      "ao\u00fbt",
+      "août",
       "sept.",
       "oct.",
       "nov.",
-      "d\u00e9c."
+      "déc."
     ],
     "days": [
       "dimanche",
@@ -40,16 +40,16 @@
     ],
     "shortDays": ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."],
     "toolbar": {
-      "exportToSVG": "T\u00e9l\u00e9charger au format SVG",
-      "exportToPNG": "T\u00e9l\u00e9charger au format PNG",
-      "exportToCSV": "T\u00e9l\u00e9charger au format CSV",
+      "exportToSVG": "Télécharger au format SVG",
+      "exportToPNG": "Télécharger au format PNG",
+      "exportToCSV": "Télécharger au format CSV",
       "menu": "Menu",
-      "selection": "S\u00e9lection",
-      "selectionZoom": "S\u00e9lection et zoom",
+      "selection": "Sélection",
+      "selectionZoom": "Sélection et zoom",
       "zoomIn": "Zoomer",
-      "zoomOut": "D\u00e9zoomer",
+      "zoomOut": "Dézoomer",
       "pan": "Navigation",
-      "reset": "R\u00e9initialiser le zoom"
+      "reset": "Réinitialiser le zoom"
     }
   }
 }

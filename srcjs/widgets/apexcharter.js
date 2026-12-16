@@ -1,8 +1,6 @@
 import "widgets";
-import ApexCharts from "apexcharts/full";
-//import ApexCharts from "apexcharts";
-import "apexcharts/features/renderer-canvas";
-//import "apexcharts/features/streamgraph";
+// ApexCharts.js is pinned to 4.7.0, the last version released under the MIT license
+import ApexCharts from "apexcharts";
 import {format, formatLocale} from "d3-format";
 import * as utils from "../modules/utils";
 import * as lazy from "../modules/lazy";

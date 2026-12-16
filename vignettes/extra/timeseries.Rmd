@@ -385,68 +385,26 @@ See also the article *Synchronize charts with each other* and the Shiny example 
 
 ## Performance
 
-Let's create a time series with 20,000 points:
+With a lot of points (several thousands), some options make the chart faster: disable animations, use a thin stroke and no markers, and avoid sharing the tooltip between many series:
 
-```{r big-data}
+```{r performance}
 set.seed(42)
-n <- 20000
+n <- 5000
 big <- data.frame(
   time = seq(as.POSIXct("2024-01-01", tz = "UTC"), by = "5 min", length.out = n),
   value = cumsum(rnorm(n))
 )
-```
 
-With a lot of points, some options make the chart faster: disable animations, use a thin stroke and no markers. The tooltip is also less costly if it is not shared between series.
-
-### Canvas renderer
-
-By default series are drawn as SVG, with one element for each serie. With `renderer = "canvas"`, series are drawn in a `<canvas>` element, which is much faster with a large number of points (the rest of the chart: axes, legend, annotations... is still drawn with SVG):
-
-```{r canvas}
 apex(big, aes(x = time, y = value), type = "line") %>%
-  ax_chart(
-    renderer = "canvas",
-    animations = list(enabled = FALSE)
-  ) %>%
-  ax_stroke(width = 1)
+  ax_chart(animations = list(enabled = FALSE)) %>%
+  ax_stroke(width = 1) %>%
+  ax_markers(size = 0) %>%
+  ax_tooltip(shared = FALSE)
 ```
 
-With `renderer = "auto"`, the canvas renderer is used only above a number of points defined by `rendererThreshold` (8,000 by default). Note that some features are not supported by the canvas renderer: in that case the chart uses SVG (pattern or image fill), and clicking a data point (`dataPointSelection` event, used by `set_input_click()`) only works with SVG.
+All the data are sent to the browser and every point is drawn in SVG: for very large datasets, aggregate the data in R first, or consider a library designed for large time series, such as the `uPlot` package.
 
-### Downsampling with LTTB
-
-Another way to handle large datasets is to reduce the number of points actually drawn. With option `dataReducer`, ApexCharts uses the [LTTB](https://github.com/sveinn-steinarsson/flot-downsample) (Largest-Triangle-Three-Buckets) algorithm, which keeps the visual shape of the serie with a small number of points. Downsampling is zoom-aware: when you zoom in, the visible window is downsampled again from the full data, so details appear progressively:
-
-```{r lttb}
-apex(big, aes(x = time, y = value), type = "line") %>%
-  ax_chart(
-    dataReducer = list(
-      enabled = TRUE,
-      targetPoints = 500, # number of points to draw
-      threshold = 1000 # downsample only series with more points than this
-    ),
-    zoom = list(autoScaleYaxis = TRUE),
-    animations = list(enabled = FALSE)
-  ) %>%
-  ax_stroke(width = 1)
-```
-
-Downsampling applies to line and area charts; for range data (`"rangeArea"`) and candlesticks, points are aggregated by buckets so that extremes are kept.
-
-Both options can be combined:
-
-```{r canvas-lttb, eval=FALSE}
-apex(big, aes(x = time, y = value), type = "line") %>%
-  ax_chart(
-    renderer = "auto",
-    dataReducer = list(enabled = TRUE, targetPoints = 2000),
-    animations = list(enabled = FALSE)
-  )
-```
-
-### Data size
-
-Even with downsampling, all the data are sent to the browser. For very large datasets, consider aggregating data in R first. The conversion of data to JSON can also be accelerated by using another serializer than `jsonlite`, for example [`yyjsonr`](https://github.com/coolbutuseless/yyjsonr):
+The conversion of data to JSON can also be accelerated by using another serializer than `jsonlite`, for example [`yyjsonr`](https://github.com/coolbutuseless/yyjsonr):
 
 ```{r tojson, eval=FALSE}
 options("APEXCHART_TOJSON_FUNC" = function(x) {

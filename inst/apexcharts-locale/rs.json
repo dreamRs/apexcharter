@@ -34,19 +34,19 @@
       "Ponedeljak",
       "Utorak",
       "Sreda",
-      "\u010cetvrtak",
+      "Četvrtak",
       "Petak",
       "Subota"
     ],
-    "shortDays": ["Ned", "Pon", "Uto", "Sre", "\u010cet", "Pet", "Sub"],
+    "shortDays": ["Ned", "Pon", "Uto", "Sre", "Čet", "Pet", "Sub"],
     "toolbar": {
       "exportToSVG": "Preuzmi SVG",
       "exportToPNG": "Preuzmi PNG",
       "exportToCSV": "Preuzmi CSV",
       "menu": "Meni",
       "selection": "Odabir",
-      "selectionZoom": "Odabirno pove\u0107anje",
-      "zoomIn": "Uve\u0107ajte prikaz",
+      "selectionZoom": "Odabirno povećanje",
+      "zoomIn": "Uvećajte prikaz",
       "zoomOut": "Umanjite prikaz",
       "pan": "Pomeranje",
       "reset": "Resetuj prikaz"

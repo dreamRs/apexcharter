@@ -3,27 +3,27 @@
   "options": {
     "months": [
       "Ocak",
-      "\u015eubat",
+      "Şubat",
       "Mart",
       "Nisan",
-      "May\u0131s",
+      "Mayıs",
       "Haziran",
       "Temmuz",
-      "A\u011fustos",
-      "Eyl\u00fcl",
+      "Ağustos",
+      "Eylül",
       "Ekim",
-      "Kas\u0131m",
-      "Aral\u0131k"
+      "Kasım",
+      "Aralık"
     ],
     "shortMonths": [
       "Oca",
-      "\u015eub",
+      "Şub",
       "Mar",
       "Nis",
       "May",
       "Haz",
       "Tem",
-      "A\u011fu",
+      "Ağu",
       "Eyl",
       "Eki",
       "Kas",
@@ -32,24 +32,24 @@
     "days": [
       "Pazar",
       "Pazartesi",
-      "Sal\u0131",
-      "\u00c7ar\u015famba",
-      "Per\u015fembe",
+      "Salı",
+      "Çarşamba",
+      "Perşembe",
       "Cuma",
       "Cumartesi"
     ],
-    "shortDays": ["Paz", "Pzt", "Sal", "\u00c7ar", "Per", "Cum", "Cmt"],
+    "shortDays": ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"],
     "toolbar": {
-      "exportToSVG": "SVG \u0130ndir",
-      "exportToPNG": "PNG \u0130ndir",
-      "exportToCSV": "CSV \u0130ndir",
-      "menu": "Men\u00fc",
-      "selection": "Se\u00e7im",
-      "selectionZoom": "Se\u00e7im Yak\u0131nla\u015ft\u0131r",
-      "zoomIn": "Yak\u0131nla\u015ft\u0131r",
-      "zoomOut": "Uzakla\u015ft\u0131r",
-      "pan": "Kayd\u0131r",
-      "reset": "Yak\u0131nla\u015ft\u0131rmay\u0131 S\u0131f\u0131rla"
+      "exportToSVG": "SVG İndir",
+      "exportToPNG": "PNG İndir",
+      "exportToCSV": "CSV İndir",
+      "menu": "Menü",
+      "selection": "Seçim",
+      "selectionZoom": "Seçim Yakınlaştır",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "pan": "Kaydır",
+      "reset": "Yakınlaştırmayı Sıfırla"
     }
   }
 }
