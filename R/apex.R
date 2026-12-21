@@ -13,7 +13,7 @@
 #'  * Bars: `"column"` (vertical bars), `"bar"` (horizontal bars).
 #'    If `y` is not provided, observations are counted.
 #'  * Lines: `"line"`, `"spline"`, `"step"`, `"slope"` (two values of `x` for each `group`).
-#'  * Areas: `"area"`, `"area-spline"`, `"area-step"`, `"streamgraph"`,
+#'  * Areas: `"area"`, `"area-spline"`, `"area-step"`,
 #'    `"rangeArea"` (`x`, `ymin` and `ymax`).
 #'  * Ranges: `"rangeBar"` and `"timeline"` (`x`, `start` and `end`),
 #'    `"dumbbell"` (`y`, `x` and `xend`).
@@ -22,11 +22,8 @@
 #'  * Points: `"scatter"`, `"bubble"` (`x`, `y` and `size` or `z`;
 #'    `"scatter"` is converted to `"bubble"` if `size` is used).
 #'  * Matrices: `"heatmap"` (`x`, `y` and `fill` or `colour` for values), `"treemap"`.
-#'  * Distributions: `"boxplot"` and `"violin"` (a categorical and a numeric variable).
-#'  * Financial: `"candlestick"` (`x`, `open`, `high`, `low` and `close`),
-#'    `"waterfall"` (`x` and `y` for the amount of each step, optionally `subtotal`
-#'    and `total`, two logical aesthetics to add running total bars,
-#'    see [waterfall_opts()] to customize colors).
+#'  * Distributions: `"boxplot"` (a categorical and a numeric variable).
+#'  * Financial: `"candlestick"` (`x`, `open`, `high`, `low` and `close`).
 #' @param ... Other arguments passed on to methods. Not currently used.
 #' @param synchronize Give a common id to charts to synchronize them (tooltip and zoom).
 #' @param serie_name Name for the serie displayed in tooltip,
@@ -69,10 +66,7 @@ apex <- function(data, mapping,
       "treemap",
       "timeline",
       "candlestick",
-      "boxplot",
-      "violin",
-      "streamgraph",
-      "waterfall"
+      "boxplot"
     )
   )
   data <- as.data.frame(data)
@@ -85,7 +79,7 @@ apex <- function(data, mapping,
     type <- "bubble"
   }
   mapdata <- lapply(mapping, rlang::eval_tidy, data = data)
-  type_no_compute <- c("candlestick", "boxplot", "violin", "timeline", "heatmap", "rangeArea", "rangeBar", "dumbbell", "slope", "waterfall")
+  type_no_compute <- c("candlestick", "boxplot", "timeline", "heatmap", "rangeArea", "rangeBar", "dumbbell", "slope")
   has_range_y <- all(c("ymin", "ymax") %in% names(mapdata))
   if (is.null(mapdata[["y"]]) && !has_range_y && !type %in% type_no_compute) {
     mapdata <- compute_count(mapdata)
@@ -139,9 +133,7 @@ apex <- function(data, mapping,
 # Construct series
 #' @importFrom rlang %||%
 make_series <- function(mapdata, mapping, type = NULL, serie_name = NULL, force_datetime_names = FALSE) {
-  if (identical(type, "violin")) {
-    series <- parse_violin_data(mapdata, serie_name = serie_name)
-  } else if (identical(type, "boxplot")) {
+  if (identical(type, "boxplot")) {
     series <- parse_boxplot_data(mapdata, serie_name = serie_name)
   } else if (identical(type, "candlestick")) {
     if (!all(c("x", "open", "high", "low", "close") %in% names(mapping)))
@@ -156,12 +148,6 @@ make_series <- function(mapdata, mapping, type = NULL, serie_name = NULL, force_
     if (is.null(mapdata$group))
       mapdata$group <- serie_name %||% rlang::as_label(mapping$x)
     series <- parse_timeline_data(mapdata)
-  } else if (identical(type, "waterfall")) {
-    if (!all(c("x", "y") %in% names(mapping)))
-      stop("For waterfall charts 'x' and 'y' aesthetics must be provided.", call. = FALSE)
-    if (is.null(serie_name) && is.null(mapdata$group))
-      serie_name <- rlang::as_label(mapping$y)
-    series <- parse_waterfall_data(mapdata, serie_name = serie_name)
   } else if (isTRUE(type %in% c("dumbbell"))) {
     if (!all(c("y", "x", "xend") %in% names(mapping)))
       stop("For dumbbell charts 'x', 'xend', and 'y' aesthetics must be provided.", call. = FALSE)

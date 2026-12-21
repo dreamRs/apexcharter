@@ -80,7 +80,6 @@ export(set_tooltip_fixed)
 export(sparkBoxOutput)
 export(spark_box)
 export(vars)
-export(waterfall_opts)
 importFrom(ggplot2,
   aes,
   label_value,
@@ -131,7 +130,6 @@ importFrom(shiny,
 )
 importFrom(stats,
   complete.cases,
-  density,
   lm,
   loess,
   predict,

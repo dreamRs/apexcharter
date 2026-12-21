@@ -1,9 +1,9 @@
 apexcharter 0.5.2
 ==================
 
-* Updated ApexCharts.js to 8.10.0 (see https://github.com/apexcharts/apexcharts.js/releases).
+* ApexCharts.js is now pinned to version 4.7.0, the last version released under the MIT license: versions >= 5.0.0 are distributed under a dual license, requiring a paid license for organizations with $2M or more in annual revenue, budget or funding (see https://apexcharts.com/license). As a consequence, `apex(type = "violin")` and `apex(type = "streamgraph")` (added in versions 0.5.0 and 0.5.1) are no longer available. Locales available with `ax_chart(defaultLocale = )` are those of ApexCharts.js 4.7.0 (10 new locales).
 * `ax_yaxis()`/`ax_yaxis2()`: fixed options being ignored once a secondary y-axis was defined (e.g. `ax_yaxis()` or `ax_labs(y = )` after `ax_yaxis2()`). `ax_yaxis2()` now also works when no primary y-axis is defined.
-* `apex()`: argument `serie_name` was ignored for `type = "boxplot"` and `type = "violin"`.
+* `apex()`: argument `serie_name` was ignored for `type = "boxplot"`.
 * `apex(type = "candlestick")`: fixed wrong dates (January 1970) when `x` is a `Date`.
 * Dates in annotations (`add_event()`, `add_event_marker()`, `add_shade()`, `add_shade_weekend()`, `add_point()`), timelines and facets scales are now converted to timestamps in R instead of using `new Date()` in the browser: this fixes a shift by the browser time zone with `POSIXct` or datetime strings. Character strings are interpreted in UTC. `Date` and `POSIXct` objects can now also be used in `add_event()`/`add_shade()`.
 * `format_date()` now returns a numeric timestamp (milliseconds since epoch) instead of a JavaScript expression, and is vectorized.
@@ -15,7 +15,6 @@ apexcharter 0.5.2
 * `bubble_opts()` and `boxplot_opts()`: all arguments are now optional.
 * Annotations markers: fixed `offsetX`/`offsetY` options names.
 * `ax_proxy_series()` can now update several series at once: use a list of series (each one being a list with a `data` element, and optionally `name`, `type`, ...). Passing data for a single serie still works as before.
-* `apex()`: new `type = "waterfall"`, with optional logical aesthetics `subtotal` and `total` to add running total bars. New function `waterfall_opts()` to use in `ax_plotOptions()`.
 * `apex()`: documentation of argument `type` now lists all available types and the aesthetics they use.
 * `apexchart()` and `apex()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling). Default value can be set for all charts with `options("apex.lazy" = TRUE)`. Updates from proxies (`ax_proxy_series()`, `ax_proxy_options()`, `ax_proxy_toggle_series()`) sent before a chart is drawn are now applied once the chart is drawn, instead of being ignored.
 

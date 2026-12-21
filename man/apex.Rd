@@ -31,7 +31,7 @@ can be used to create several series):
 \item Bars: \code{"column"} (vertical bars), \code{"bar"} (horizontal bars).
 If \code{y} is not provided, observations are counted.
 \item Lines: \code{"line"}, \code{"spline"}, \code{"step"}, \code{"slope"} (two values of \code{x} for each \code{group}).
-\item Areas: \code{"area"}, \code{"area-spline"}, \code{"area-step"}, \code{"streamgraph"},
+\item Areas: \code{"area"}, \code{"area-spline"}, \code{"area-step"},
 \code{"rangeArea"} (\code{x}, \code{ymin} and \code{ymax}).
 \item Ranges: \code{"rangeBar"} and \code{"timeline"} (\code{x}, \code{start} and \code{end}),
 \code{"dumbbell"} (\code{y}, \code{x} and \code{xend}).
@@ -40,11 +40,8 @@ If \code{y} is not provided, observations are counted.
 \item Points: \code{"scatter"}, \code{"bubble"} (\code{x}, \code{y} and \code{size} or \code{z};
 \code{"scatter"} is converted to \code{"bubble"} if \code{size} is used).
 \item Matrices: \code{"heatmap"} (\code{x}, \code{y} and \code{fill} or \code{colour} for values), \code{"treemap"}.
-\item Distributions: \code{"boxplot"} and \code{"violin"} (a categorical and a numeric variable).
-\item Financial: \code{"candlestick"} (\code{x}, \code{open}, \code{high}, \code{low} and \code{close}),
-\code{"waterfall"} (\code{x} and \code{y} for the amount of each step, optionally \code{subtotal}
-and \code{total}, two logical aesthetics to add running total bars,
-see \code{\link[=waterfall_opts]{waterfall_opts()}} to customize colors).
+\item Distributions: \code{"boxplot"} (a categorical and a numeric variable).
+\item Financial: \code{"candlestick"} (\code{x}, \code{open}, \code{high}, \code{low} and \code{close}).
 }}
 
 \item{...}{Other arguments passed on to methods. Not currently used.}

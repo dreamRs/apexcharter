@@ -30,15 +30,15 @@
       "Des"
     ],
     "days": [
-      "S\u00f8ndag",
+      "Søndag",
       "Mandag",
       "Tirsdag",
       "Onsdag",
       "Torsdag",
       "Fredag",
-      "L\u00f8rdag"
+      "Lørdag"
     ],
-    "shortDays": ["S\u00f8", "Ma", "Ti", "On", "To", "Fr", "L\u00f8"],
+    "shortDays": ["Sø", "Ma", "Ti", "On", "To", "Fr", "Lø"],
     "toolbar": {
       "exportToSVG": "Last ned SVG",
       "exportToPNG": "Last ned PNG",
@@ -49,7 +49,7 @@
       "zoomIn": "Zoome inn",
       "zoomOut": "Zoome ut",
       "pan": "Skyving",
-      "reset": "Start p\u00e5 nytt"
+      "reset": "Start på nytt"
     }
   }
 }

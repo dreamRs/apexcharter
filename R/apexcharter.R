@@ -87,10 +87,10 @@ add_locale_apex <- function(widget) {
     defaultLocale <- widget$x$ax_opts$chart$defaultLocale
     defaultLocale <- match.arg(
       arg = defaultLocale,
-      choices = c("ca", "cs", "de", "el", "en", "es", "fi", "fr", "he", "hi",
-                  "hr", "hu", "hy", "id", "it", "ja", "ka", "ko", "lt", "nb", "nl",
-                  "pl", "pt-br", "pt", "rs", "ru", "se", "sk", "sl", "sq", "th",
-                  "tr", "ua", "zh-cn")
+      choices = c("ar", "be-cyrl", "be-latn", "ca", "cs", "da", "de", "el", "en", "es", "et",
+                  "fa", "fi", "fr", "he", "hi", "hr", "hu", "hy", "id", "it", "ja",
+                  "ka", "ko", "lt", "lv", "ms", "nb", "nl", "pl", "pt", "pt-br", "rs",
+                  "ru", "se", "sk", "sl", "sq", "th", "tr", "ua", "vi", "zh-cn", "zh-tw")
     )
     if (!is.null(widget$x$ax_opts$chart$locales)) {
       warning(

@@ -34,11 +34,11 @@
       "Ponedeljek",
       "Torek",
       "Sreda",
-      "\u010cetrtek",
+      "Četrtek",
       "Petek",
       "Sobota"
     ],
-    "shortDays": ["Ne", "Po", "To", "Sr", "\u010ce", "Pe", "So"],
+    "shortDays": ["Ne", "Po", "To", "Sr", "Če", "Pe", "So"],
     "toolbar": {
       "exportToSVG": "Prenesi SVG",
       "exportToPNG": "Prenesi PNG",
@@ -46,7 +46,7 @@
       "menu": "Menu",
       "selection": "Izbiranje",
       "selectionZoom": "Zoom: Izbira",
-      "zoomIn": "Zoom: Pribli\u017eaj",
+      "zoomIn": "Zoom: Približaj",
       "zoomOut": "Zoom: Oddalji",
       "pan": "Pomikanje",
       "reset": "Resetiraj"

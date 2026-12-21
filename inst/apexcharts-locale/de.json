@@ -4,7 +4,7 @@
     "months": [
       "Januar",
       "Februar",
-      "M\u00e4rz",
+      "März",
       "April",
       "Mai",
       "Juni",
@@ -18,7 +18,7 @@
     "shortMonths": [
       "Jan",
       "Feb",
-      "M\u00e4r",
+      "Mär",
       "Apr",
       "Mai",
       "Jun",
@@ -43,13 +43,13 @@
       "exportToSVG": "SVG speichern",
       "exportToPNG": "PNG speichern",
       "exportToCSV": "CSV speichern",
-      "menu": "Men\u00fc",
+      "menu": "Menü",
       "selection": "Auswahl",
-      "selectionZoom": "Auswahl vergr\u00f6\u00dfern",
-      "zoomIn": "Vergr\u00f6\u00dfern",
+      "selectionZoom": "Auswahl vergrößern",
+      "zoomIn": "Vergrößern",
       "zoomOut": "Verkleinern",
       "pan": "Verschieben",
-      "reset": "Zoom zur\u00fccksetzen"
+      "reset": "Zoom zurücksetzen"
     }
   }
 }

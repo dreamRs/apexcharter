@@ -2,16 +2,16 @@
   "name": "sk",
   "options": {
     "months": [
-      "Janu\u00e1r",
-      "Febru\u00e1r",
+      "Január",
+      "Február",
       "Marec",
-      "Apr\u00edl",
-      "M\u00e1j",
-      "J\u00fan",
-      "J\u00fal",
+      "Apríl",
+      "Máj",
+      "Jún",
+      "Júl",
       "August",
       "September",
-      "Okt\u00f3ber",
+      "Október",
       "November",
       "December"
     ],
@@ -20,9 +20,9 @@
       "Feb",
       "Mar",
       "Apr",
-      "M\u00e1j",
-      "J\u00fan",
-      "J\u00fal",
+      "Máj",
+      "Jún",
+      "Júl",
       "Aug",
       "Sep",
       "Okt",
@@ -30,26 +30,26 @@
       "Dec"
     ],
     "days": [
-      "Nede\u013ea",
+      "Nedeľa",
       "Pondelok",
       "Utorok",
       "Streda",
-      "\u0160tvrtok",
+      "Štvrtok",
       "Piatok",
       "Sobota"
     ],
-    "shortDays": ["Ne", "Po", "Ut", "St", "\u0160t", "Pi", "So"],
+    "shortDays": ["Ne", "Po", "Ut", "St", "Št", "Pi", "So"],
     "toolbar": {
-      "exportToSVG": "Stiahnu\u0165 SVG",
-      "exportToPNG": "Stiahnu\u0165 PNG",
-      "exportToCSV": "Stiahnu\u0165 CSV",
+      "exportToSVG": "Stiahnuť SVG",
+      "exportToPNG": "Stiahnuť PNG",
+      "exportToCSV": "Stiahnuť CSV",
       "menu": "Menu",
       "selection": "Vyberanie",
       "selectionZoom": "Zoom: Vyberanie",
-      "zoomIn": "Zoom: Pribl\u00ed\u017ei\u0165",
-      "zoomOut": "Zoom: Vzdiali\u0165",
-      "pan": "Pres\u00favanie",
-      "reset": "Resetova\u0165"
+      "zoomIn": "Zoom: Priblížiť",
+      "zoomOut": "Zoom: Vzdialiť",
+      "pan": "Presúvanie",
+      "reset": "Resetovať"
     }
   }
 }
