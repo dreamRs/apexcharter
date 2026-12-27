@@ -33,5 +33,4 @@ Roxygen: list(markdown = TRUE)
 URL: https://github.com/dreamRs/apexcharter, https://dreamrs.github.io/apexcharter/
 BugReports: https://github.com/dreamRs/apexcharter/issues
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
-Config/Needs/website: dplyr, gapminder, highcharter
+Config/roxygen2/version: 8.1.2
