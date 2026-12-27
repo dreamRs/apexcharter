@@ -2,8 +2,8 @@
 
 ### All vignettes
 
-- [Advanced configuration
-  examples](https://dreamrs.github.io/apexcharter/articles/extra/advanced-configuration.md):
+- [Advanced
+  configuration](https://dreamrs.github.io/apexcharter/articles/extra/advanced-configuration.md):
 - [Starting with
   ApexCharts](https://dreamrs.github.io/apexcharter/articles/apexcharter.md):
 - [Customize chart

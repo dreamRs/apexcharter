@@ -44,8 +44,8 @@ apex(
   - Lines: `"line"`, `"spline"`, `"step"`, `"slope"` (two values of `x`
     for each `group`).
 
-  - Areas: `"area"`, `"area-spline"`, `"area-step"`, `"streamgraph"`,
-    `"rangeArea"` (`x`, `ymin` and `ymax`).
+  - Areas: `"area"`, `"area-spline"`, `"area-step"`, `"rangeArea"` (`x`,
+    `ymin` and `ymax`).
 
   - Ranges: `"rangeBar"` and `"timeline"` (`x`, `start` and `end`),
     `"dumbbell"` (`y`, `x` and `xend`).
@@ -59,15 +59,9 @@ apex(
   - Matrices: `"heatmap"` (`x`, `y` and `fill` or `colour` for values),
     `"treemap"`.
 
-  - Distributions: `"boxplot"` and `"violin"` (a categorical and a
-    numeric variable).
+  - Distributions: `"boxplot"` (a categorical and a numeric variable).
 
-  - Financial: `"candlestick"` (`x`, `open`, `high`, `low` and `close`),
-    `"waterfall"` (`x` and `y` for the amount of each step, optionally
-    `subtotal` and `total`, two logical aesthetics to add running total
-    bars, see
-    [`waterfall_opts()`](https://dreamrs.github.io/apexcharter/reference/waterfall_opts.md)
-    to customize colors).
+  - Financial: `"candlestick"` (`x`, `open`, `high`, `low` and `close`).
 
 - ...:
 

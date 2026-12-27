@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">apexcharter</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -19,7 +19,7 @@
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/extra/advanced-configuration.html">Advanced configuration examples</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/extra/advanced-configuration.html">Advanced configuration</a></li>
     <li><a class="dropdown-item" href="../articles/extra/chart-options.html">Customize chart options</a></li>
     <li><a class="dropdown-item" href="../articles/extra/facets.html">Create grid of charts</a></li>
     <li><a class="dropdown-item" href="../articles/extra/shiny-integration.html">Use in Shiny application</a></li>
@@ -45,11 +45,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.2" id="apexcharter-052">apexcharter 0.5.2<a class="anchor" aria-label="anchor" href="#apexcharter-052"></a></h2>
-<ul><li>Updated ApexCharts.js to 8.10.0 (see <a href="https://github.com/apexcharts/apexcharts.js/releases" class="external-link uri">https://github.com/apexcharts/apexcharts.js/releases</a>).</li>
+<ul><li>ApexCharts.js is now pinned to version 4.7.0, the last version released under the MIT license: versions &gt;= 5.0.0 are distributed under a dual license, requiring a paid license for organizations with $2M or more in annual revenue, budget or funding (see <a href="https://apexcharts.com/license" class="external-link uri">https://apexcharts.com/license</a>). As a consequence, <code>apex(type = "violin")</code> and <code>apex(type = "streamgraph")</code> (added in versions 0.5.0 and 0.5.1) are no longer available. Locales available with <code>ax_chart(defaultLocale = )</code> are those of ApexCharts.js 4.7.0 (10 new locales).</li>
 <li>
 <code><a href="../reference/ax_yaxis.html">ax_yaxis()</a></code>/<code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code>: fixed options being ignored once a secondary y-axis was defined (e.g. <code><a href="../reference/ax_yaxis.html">ax_yaxis()</a></code> or <code>ax_labs(y = )</code> after <code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code>). <code><a href="../reference/ax_yaxis2.html">ax_yaxis2()</a></code> now also works when no primary y-axis is defined.</li>
 <li>
-<code><a href="../reference/apex.html">apex()</a></code>: argument <code>serie_name</code> was ignored for <code>type = "boxplot"</code> and <code>type = "violin"</code>.</li>
+<code><a href="../reference/apex.html">apex()</a></code>: argument <code>serie_name</code> was ignored for <code>type = "boxplot"</code>.</li>
 <li>
 <code>apex(type = "candlestick")</code>: fixed wrong dates (January 1970) when <code>x</code> is a <code>Date</code>.</li>
 <li>Dates in annotations (<code><a href="../reference/add_event.html">add_event()</a></code>, <code><a href="../reference/add_event_marker.html">add_event_marker()</a></code>, <code><a href="../reference/add-shade.html">add_shade()</a></code>, <code><a href="../reference/add-shade.html">add_shade_weekend()</a></code>, <code><a href="../reference/add_point.html">add_point()</a></code>), timelines and facets scales are now converted to timestamps in R instead of using <code>new Date()</code> in the browser: this fixes a shift by the browser time zone with <code>POSIXct</code> or datetime strings. Character strings are interpreted in UTC. <code>Date</code> and <code>POSIXct</code> objects can now also be used in <code><a href="../reference/add_event.html">add_event()</a></code>/<code><a href="../reference/add-shade.html">add_shade()</a></code>.</li>
@@ -62,6 +62,8 @@
 <li>
 <code><a href="../reference/apex.html">apex()</a></code>: when counting observations (no <code>y</code> aesthetic), <code>x</code> keeps its <code>Date</code>/<code>POSIXct</code> class, so the x-axis stays a datetime axis. Counts are no longer computed when <code>ymin</code>/<code>ymax</code> aesthetics are used.</li>
 <li>
+<code><a href="../reference/apex.html">apex()</a></code>: fixed error when counting observations by group (e.g. <code>aes(x, fill = group)</code> without <code>y</code>) if some combinations of <code>x</code> and <code>group</code> don’t exist in data, and with unused factor levels.</li>
+<li>
 <code><a href="../reference/apexcharter-shiny.html">renderSparkBox()</a></code> now uses <code><a href="../reference/apexcharter-shiny.html">sparkBoxOutput()</a></code> (default height of 160px when rendered dynamically).</li>
 <li>
 <code><a href="../reference/ax_forecast_data_points.html">ax_forecast_data_points()</a></code> and <code><a href="../reference/ax_nodata.html">ax_nodata()</a></code>: additional arguments in <code>...</code> are now passed to ApexCharts.</li>
@@ -70,8 +72,6 @@
 <li>Annotations markers: fixed <code>offsetX</code>/<code>offsetY</code> options names.</li>
 <li>
 <code><a href="../reference/ax_proxy_series.html">ax_proxy_series()</a></code> can now update several series at once: use a list of series (each one being a list with a <code>data</code> element, and optionally <code>name</code>, <code>type</code>, …). Passing data for a single serie still works as before.</li>
-<li>
-<code><a href="../reference/apex.html">apex()</a></code>: new <code>type = "waterfall"</code>, with optional logical aesthetics <code>subtotal</code> and <code>total</code> to add running total bars. New function <code><a href="../reference/waterfall_opts.html">waterfall_opts()</a></code> to use in <code><a href="../reference/ax_plotOptions.html">ax_plotOptions()</a></code>.</li>
 <li>
 <code><a href="../reference/apex.html">apex()</a></code>: documentation of argument <code>type</code> now lists all available types and the aesthetics they use.</li>
 <li>

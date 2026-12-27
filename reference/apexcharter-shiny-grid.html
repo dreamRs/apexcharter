@@ -9,7 +9,7 @@ applications and interactive Rmd documents."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">apexcharter</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,7 +21,7 @@ applications and interactive Rmd documents."></head><body>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/extra/advanced-configuration.html">Advanced configuration examples</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/extra/advanced-configuration.html">Advanced configuration</a></li>
     <li><a class="dropdown-item" href="../articles/extra/chart-options.html">Customize chart options</a></li>
     <li><a class="dropdown-item" href="../articles/extra/facets.html">Create grid of charts</a></li>
     <li><a class="dropdown-item" href="../articles/extra/shiny-integration.html">Use in Shiny application</a></li>
@@ -89,31 +89,32 @@ is useful if you want to save an expression in a variable.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dreamRs/apexcharter" class="external-link">apexcharter</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"mpg"</span>, package <span class="op">=</span> <span class="st">"ggplot2"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="va">tags</span><span class="op">$</span><span class="fu">h2</span><span class="op">(</span><span class="st">"Apexcharts Grid Example"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="fu">apexgridOutput</span><span class="op">(</span><span class="st">"myfacet"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span>  <span class="va">output</span><span class="op">$</span><span class="va">myfacet</span> <span class="op">&lt;-</span> <span class="fu">renderApexgrid</span><span class="op">(</span><span class="op">{</span></span></span>
 <span class="r-in"><span>    <span class="va">a1</span> <span class="op">&lt;-</span> <span class="fu"><a href="apex.html">apex</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="apexcharter-exports.html">aes</a></span><span class="op">(</span><span class="va">manufacturer</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="va">a2</span> <span class="op">&lt;-</span> <span class="fu"><a href="apex.html">apex</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="apexcharter-exports.html">aes</a></span><span class="op">(</span><span class="va">trans</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"column"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="va">a3</span> <span class="op">&lt;-</span> <span class="fu"><a href="apex.html">apex</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="apexcharter-exports.html">aes</a></span><span class="op">(</span><span class="va">drv</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"pie"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>    </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="apex_grid.html">apex_grid</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>      <span class="va">a1</span>, <span class="va">a2</span>, <span class="va">a3</span>, </span></span>
+<span class="r-in"><span>      <span class="va">a1</span>, <span class="va">a2</span>, <span class="va">a3</span>,</span></span>
 <span class="r-in"><span>      grid_area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1 / 1 / 3 / 2"</span>, <span class="st">"1 / 2 / 2 / 4"</span>, <span class="st">"2 / 2 / 3 / 4"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>      ncol <span class="op">=</span> <span class="fl">3</span>, </span></span>
+<span class="r-in"><span>      ncol <span class="op">=</span> <span class="fl">3</span>,</span></span>
 <span class="r-in"><span>      nrow <span class="op">=</span> <span class="fl">2</span>,</span></span>
 <span class="r-in"><span>      height <span class="op">=</span> <span class="st">"600px"</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>

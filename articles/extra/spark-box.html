@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../../index.html">apexcharter</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9200</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9500</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../../articles/extra/advanced-configuration.html">Advanced configuration examples</a></li>
+<li><a class="dropdown-item" href="../../articles/extra/advanced-configuration.html">Advanced configuration</a></li>
     <li><a class="dropdown-item" href="../../articles/extra/chart-options.html">Customize chart options</a></li>
     <li><a class="dropdown-item" href="../../articles/extra/facets.html">Create grid of charts</a></li>
     <li><a class="dropdown-item" href="../../articles/extra/shiny-integration.html">Use in Shiny application</a></li>
@@ -59,7 +59,7 @@
 
 
 
-<script src="spark-box_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="spark-box_files/apexcharter-binding-0.5.1.9200/apexcharter.js"></script><div class="row">
+<script src="spark-box_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="spark-box_files/apexcharter-binding-0.5.1.9500/apexcharter.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Create boxes with sparklines</h1>
@@ -88,7 +88,7 @@
 <span>  subtitle <span class="op">=</span> <span class="st">"Variable 1"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:160px;" class="apexcharter html-widget"></div>
-<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"ax_opts":{"chart":{"type":"area","sparkline":{"enabled":true}},"series":[{"name":"var1","type":"area","data":[[1797033600000,36],[1797120000000,53],[1797206400000,26],[1797292800000,50],[1797379200000,56],[1797465600000,61],[1797552000000,32],[1797638400000,48],[1797724800000,48],[1797811200000,47],[1797897600000,44],[1797984000000,56],[1798070400000,71],[1798156800000,34],[1798243200000,55],[1798329600000,31],[1798416000000,45],[1798502400000,49],[1798588800000,55],[1798675200000,41]]}],"dataLabels":{"enabled":false},"stroke":{"curve":"straight","width":2},"yaxis":{"decimalsInFloat":2,"labels":{"style":{"colors":"#848484"}},"show":false},"xaxis":{"type":"datetime","labels":{"style":{"colors":"#848484"}}},"colors":["#2E93fA"],"title":{"text":46.9,"style":{"fontSize":"24px"}},"subtitle":{"text":"Variable 1","style":{"fontSize":"14px"}}},"auto_update":{"series_animate":true,"update_options":true,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":{"color":"#2E93fA","background":"#FFF"},"lazy":false,"xaxis":{"min":"2026-12-12","max":"2026-12-31"},"type":"area"},"evals":[],"jsHooks":[]}</script><p>With more styles :</p>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"ax_opts":{"chart":{"type":"area","sparkline":{"enabled":true}},"series":[{"name":"var1","type":"area","data":[[1798416000000,36],[1798502400000,53],[1798588800000,26],[1798675200000,50],[1798761600000,56],[1798848000000,61],[1798934400000,32],[1799020800000,48],[1799107200000,48],[1799193600000,47],[1799280000000,44],[1799366400000,56],[1799452800000,71],[1799539200000,34],[1799625600000,55],[1799712000000,31],[1799798400000,45],[1799884800000,49],[1799971200000,55],[1800057600000,41]]}],"dataLabels":{"enabled":false},"stroke":{"curve":"straight","width":2},"yaxis":{"decimalsInFloat":2,"labels":{"style":{"colors":"#848484"}},"show":false},"xaxis":{"type":"datetime","labels":{"style":{"colors":"#848484"}}},"colors":["#2E93fA"],"title":{"text":46.9,"style":{"fontSize":"24px"}},"subtitle":{"text":"Variable 1","style":{"fontSize":"14px"}}},"auto_update":{"series_animate":true,"update_options":true,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":{"color":"#2E93fA","background":"#FFF"},"lazy":false,"xaxis":{"min":"2026-12-28","max":"2027-01-16"},"type":"area"},"evals":[],"jsHooks":[]}</script><p>With more styles :</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/spark_box.html">spark_box</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">spark_data</span>,</span>
@@ -99,7 +99,7 @@
 <span>  subtitle_style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#FFF"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div id="htmlwidget-e5c8c404fe174e4c81bd" style="width:100%;height:160px;" class="apexcharter html-widget"></div>
-<script type="application/json" data-for="htmlwidget-e5c8c404fe174e4c81bd">{"x":{"ax_opts":{"chart":{"type":"area","sparkline":{"enabled":true}},"series":[{"name":"var1","type":"area","data":[[1797033600000,36],[1797120000000,53],[1797206400000,26],[1797292800000,50],[1797379200000,56],[1797465600000,61],[1797552000000,32],[1797638400000,48],[1797724800000,48],[1797811200000,47],[1797897600000,44],[1797984000000,56],[1798070400000,71],[1798156800000,34],[1798243200000,55],[1798329600000,31],[1798416000000,45],[1798502400000,49],[1798588800000,55],[1798675200000,41]]}],"dataLabels":{"enabled":false},"stroke":{"curve":"straight","width":2},"yaxis":{"decimalsInFloat":2,"labels":{"style":{"colors":"#848484"}},"show":false},"xaxis":{"type":"datetime","labels":{"style":{"colors":"#848484"}}},"colors":["#FFF"],"title":{"text":46.9,"style":{"color":"#FFF","fontSize":"24px"}},"subtitle":{"text":"Variable 1","style":{"color":"#FFF","fontSize":"14px"}}},"auto_update":{"series_animate":true,"update_options":true,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":{"color":"#FFF","background":"#2E93fA"},"lazy":false,"xaxis":{"min":"2026-12-12","max":"2026-12-31"},"type":"area"},"evals":[],"jsHooks":[]}</script><p>You can also use spark boxes in Shiny application, use code to launch
+<script type="application/json" data-for="htmlwidget-e5c8c404fe174e4c81bd">{"x":{"ax_opts":{"chart":{"type":"area","sparkline":{"enabled":true}},"series":[{"name":"var1","type":"area","data":[[1798416000000,36],[1798502400000,53],[1798588800000,26],[1798675200000,50],[1798761600000,56],[1798848000000,61],[1798934400000,32],[1799020800000,48],[1799107200000,48],[1799193600000,47],[1799280000000,44],[1799366400000,56],[1799452800000,71],[1799539200000,34],[1799625600000,55],[1799712000000,31],[1799798400000,45],[1799884800000,49],[1799971200000,55],[1800057600000,41]]}],"dataLabels":{"enabled":false},"stroke":{"curve":"straight","width":2},"yaxis":{"decimalsInFloat":2,"labels":{"style":{"colors":"#848484"}},"show":false},"xaxis":{"type":"datetime","labels":{"style":{"colors":"#848484"}}},"colors":["#FFF"],"title":{"text":46.9,"style":{"color":"#FFF","fontSize":"24px"}},"subtitle":{"text":"Variable 1","style":{"color":"#FFF","fontSize":"14px"}}},"auto_update":{"series_animate":true,"update_options":true,"options_animate":true,"options_redrawPaths":true,"update_synced_charts":false},"sparkbox":{"color":"#FFF","background":"#2E93fA"},"lazy":false,"xaxis":{"min":"2026-12-28","max":"2027-01-16"},"type":"area"},"evals":[],"jsHooks":[]}</script><p>You can also use spark boxes in Shiny application, use code to launch
 an example :</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">run_sparkbox_demo</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>

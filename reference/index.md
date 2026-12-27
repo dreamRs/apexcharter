@@ -243,6 +243,3 @@
 
 - [`unhcr_ts`](https://dreamrs.github.io/apexcharter/reference/unhcr_ts.md)
   : UNHCR data by continent of origin
-
-- [`waterfall_opts()`](https://dreamrs.github.io/apexcharter/reference/waterfall_opts.md)
-  : Waterfall options

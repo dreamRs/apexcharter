@@ -2,8 +2,15 @@
 
 ## apexcharter 0.5.2
 
-- Updated ApexCharts.js to 8.10.0 (see
-  <https://github.com/apexcharts/apexcharts.js/releases>).
+- ApexCharts.js is now pinned to version 4.7.0, the last version
+  released under the MIT license: versions \>= 5.0.0 are distributed
+  under a dual license, requiring a paid license for organizations with
+  \$2M or more in annual revenue, budget or funding (see
+  <https://apexcharts.com/license>). As a consequence,
+  `apex(type = "violin")` and `apex(type = "streamgraph")` (added in
+  versions 0.5.0 and 0.5.1) are no longer available. Locales available
+  with `ax_chart(defaultLocale = )` are those of ApexCharts.js 4.7.0 (10
+  new locales).
 - [`ax_yaxis()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis.md)/[`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md):
   fixed options being ignored once a secondary y-axis was defined
   (e.g. [`ax_yaxis()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis.md)
@@ -12,8 +19,7 @@
   [`ax_yaxis2()`](https://dreamrs.github.io/apexcharter/reference/ax_yaxis2.md)
   now also works when no primary y-axis is defined.
 - [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
-  argument `serie_name` was ignored for `type = "boxplot"` and
-  `type = "violin"`.
+  argument `serie_name` was ignored for `type = "boxplot"`.
 - `apex(type = "candlestick")`: fixed wrong dates (January 1970) when
   `x` is a `Date`.
 - Dates in annotations
@@ -43,6 +49,10 @@
   when counting observations (no `y` aesthetic), `x` keeps its
   `Date`/`POSIXct` class, so the x-axis stays a datetime axis. Counts
   are no longer computed when `ymin`/`ymax` aesthetics are used.
+- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
+  fixed error when counting observations by group
+  (e.g. `aes(x, fill = group)` without `y`) if some combinations of `x`
+  and `group` don’t exist in data, and with unused factor levels.
 - [`renderSparkBox()`](https://dreamrs.github.io/apexcharter/reference/apexcharter-shiny.md)
   now uses
   [`sparkBoxOutput()`](https://dreamrs.github.io/apexcharter/reference/apexcharter-shiny.md)
@@ -60,12 +70,6 @@
   can now update several series at once: use a list of series (each one
   being a list with a `data` element, and optionally `name`, `type`, …).
   Passing data for a single serie still works as before.
-- [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
-  new `type = "waterfall"`, with optional logical aesthetics `subtotal`
-  and `total` to add running total bars. New function
-  [`waterfall_opts()`](https://dreamrs.github.io/apexcharter/reference/waterfall_opts.md)
-  to use in
-  [`ax_plotOptions()`](https://dreamrs.github.io/apexcharter/reference/ax_plotOptions.md).
 - [`apex()`](https://dreamrs.github.io/apexcharter/reference/apex.md):
   documentation of argument `type` now lists all available types and the
   aesthetics they use.
