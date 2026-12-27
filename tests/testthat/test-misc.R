@@ -67,3 +67,23 @@ test_that("marker uses offsetX/offsetY", {
   expect_identical(m$offsetY, 3)
   expect_false(any(c("OffsetX", "OffsetY") %in% names(m)))
 })
+
+
+test_that("compute_count fills missing combinations with 0", {
+  res <- compute_count(list(x = c("a", "a", "b"), group = c("u", "v", "u")))
+  expect_identical(res$x, c("a", "b", "a", "b"))
+  expect_identical(res$group, c("u", "u", "v", "v"))
+  expect_identical(res$y, c(1, 1, 1, 0))
+
+  mpg <- ggplot2::mpg
+  ax <- apex(mpg, aes(manufacturer, fill = class), type = "column")
+  expect_length(ax$x$ax_opts$series, length(unique(mpg$class)))
+  n <- vapply(ax$x$ax_opts$series, function(s) length(s$data), integer(1))
+  expect_true(all(n == length(unique(mpg$manufacturer))))
+})
+
+test_that("compute_count works with unused factor levels", {
+  res <- compute_count(list(x = factor("a", levels = c("a", "b"))))
+  expect_identical(res$x, c("a", "b"))
+  expect_identical(res$y, c(1, 0))
+})

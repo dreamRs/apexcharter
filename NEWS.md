@@ -10,6 +10,7 @@ apexcharter 0.5.2
 * `format_num()`: `prefix`, `suffix`, `format` and `na_label` are now escaped, so they can contain quotes (e.g. `suffix = " d'habitants"`) (`NULL` is still accepted for `prefix` and `suffix`). Fixed `locale = "de-CH"` (thousands separator is an apostrophe), and `na_label` is now also used for `undefined` values.
 * `apex(type = "heatmap")`: missing `x` aesthetic is now correctly detected.
 * `apex()`: when counting observations (no `y` aesthetic), `x` keeps its `Date`/`POSIXct` class, so the x-axis stays a datetime axis. Counts are no longer computed when `ymin`/`ymax` aesthetics are used.
+* `apex()`: fixed error when counting observations by group (e.g. `aes(x, fill = group)` without `y`) if some combinations of `x` and `group` don't exist in data, and with unused factor levels.
 * `renderSparkBox()` now uses `sparkBoxOutput()` (default height of 160px when rendered dynamically).
 * `ax_forecast_data_points()` and `ax_nodata()`: additional arguments in `...` are now passed to ApexCharts.
 * `bubble_opts()` and `boxplot_opts()`: all arguments are now optional.

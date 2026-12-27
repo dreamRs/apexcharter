@@ -313,14 +313,15 @@ compute_count <- function(mapdata) {
   if (!is_grouped(mapdata)) {
     x <- mapdata$x
     weight <- mapdata[["weight"]] %||% rep(1, length(x))
-    count <- tapply(weight, x, sum, na.rm = TRUE, simplify = FALSE)
+    count <- tapply(weight, x, sum, na.rm = TRUE, default = 0)
     mapdata$x <- restore_x_class(names(count), x_orig)
     mapdata$y <- as.numeric(count)
   } else {
     weight <- mapdata[["weight"]] %||% rep(1, length(mapdata$x))
-    count <- tapply(weight, mapdata[c("x", "group")], sum, na.rm = TRUE, simplify = FALSE)
+    # default = 0: combinations of x and group without data are counted as 0
+    count <- tapply(weight, mapdata[c("x", "group")], sum, na.rm = TRUE, default = 0)
     mapdata$x <- restore_x_class(rep(rownames(count), ncol(count)), x_orig)
-    mapdata$y <- unlist(count, use.names = FALSE)
+    mapdata$y <- as.vector(count)
     mapdata$group <- rep(colnames(count), each = nrow(count))
   }
   mapdata$y[is.na(mapdata$y)] <- 0
